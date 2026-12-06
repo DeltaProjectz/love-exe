@@ -131,7 +131,6 @@ const W=800,H=500;
 const $=id=>document.getElementById(id);
 
 const stages=[
- ["FLAPPY BIRD","Tippe zum Fliegen. Weiche den Rohren aus.","flappy",35],
  ["ZOMBIE SURVIVAL","Bewege dich und schieße auf Zombies. Überlebe!","zombie",40],
  ["CAR ESCAPE","Wechsle die Spur und weiche Autos aus.","car",35],
  ["BOSS FIGHT","Weiche Angriffen aus und triff den Boss 12-mal.","boss",45],
@@ -216,7 +215,6 @@ function init(){
   player.x=80;player.y=390;player.vy=0;
   for(let i=0;i<13;i++)objects.push({x:280+i*125,y:420,w:35,h:50,type:"spike"});
  }
- if(mode==="flappy"){player.x=150;player.y=250;player.vy=0;makePipe();}
  if(mode==="zombie"){player.x=400;player.y=250;for(let i=0;i<5;i++)spawnZombie();}
  if(mode==="car"){player.lane=1;player.y=420;for(let i=0;i<4;i++)spawnCar();}
  if(mode==="boss"){player.x=400;player.y=420;boss.hp=12;}
@@ -278,8 +276,6 @@ function loop(now){
 }
 function update(dt){
  if(invul>0)invul-=dt;
- if(mode==="geometry")updateGeometry(dt);
- if(mode==="flappy")updateFlappy(dt);
  if(mode==="zombie")updateZombie(dt);
  if(mode==="car")updateCar(dt);
  if(mode==="boss"||mode==="final")updateBoss(dt);
@@ -289,14 +285,6 @@ function update(dt){
  if(mode==="laser")updateLaser(dt);
  if(mode==="treasure")updateTreasure(dt);
  if(mode==="slasher")updateSlasher(dt);
-}
-function updateFlappy(dt){
- player.vy+=.34*dt;player.y+=player.vy*dt;
- objects.forEach(o=>o.x-=3.8*dt);
- if(objects.length&&objects[0].x<-90){objects.shift();progress++;score+=2;$("score").textContent=score;makePipe()}
- if(player.y<0||player.y>490)lose();
- for(let o of objects)if(player.x+16>o.x&&player.x-16<o.x+70&&(player.y<o.top||player.y>o.top+o.gap))lose();
- if(progress>=10)winLevel();
 }
 function updateZombie(dt){
  if(held.left)player.x-=4*dt;if(held.right)player.x+=4*dt;
