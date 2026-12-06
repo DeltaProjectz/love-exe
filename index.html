@@ -2,516 +2,468 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#050810">
-<title>NIGHTFLIGHT.EXE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DR.PSYCHOSE MINI GAMES</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden}
+*{box-sizing:border-box}
 body{
- background:#050810;color:white;
- font-family:Arial,sans-serif;
- touch-action:none;user-select:none;
+ margin:0;background:#080812;color:white;font-family:Arial,sans-serif;
+ text-align:center;overflow-x:hidden
 }
-.screen{
- position:absolute;inset:0;display:none;
- align-items:center;justify-content:center;
- flex-direction:column;text-align:center;
- padding:20px;overflow:hidden;
- background:radial-gradient(circle,#172333,#050810 75%);
-}
-.screen.active{display:flex}
-h1,h2{letter-spacing:3px}
+h1{font-size:clamp(28px,6vw,55px);color:#00f7ff;text-shadow:0 0 18px #00eaff}
 button{
- border:1px solid #65f5d0;background:#0d2528;
- color:#aaffed;padding:15px 25px;
- font-size:15px;border-radius:8px;
- cursor:pointer;min-height:48px;
- touch-action:manipulation;
+ border:0;border-radius:12px;padding:13px 22px;margin:7px;
+ background:#00d9ff;color:#001018;font-weight:bold;font-size:17px;
+ cursor:pointer;box-shadow:0 0 15px #00d9ff
 }
-button:active{transform:scale(.96)}
-button:hover{background:#65f5d0;color:#061313}
-.muted{color:#8e9ba8;font-size:12px;line-height:1.8}
-.green{color:#75ffce}
-.red{color:#ff173f}
-.logo{
- font-size:clamp(38px,10vw,76px);
- font-weight:900;letter-spacing:5px;
- color:#8effdf;
- text-shadow:0 0 25px #36ffcf;
+button:hover{transform:scale(1.05)}
+#menu{padding:30px 12px}
+#gameArea{display:none;padding:10px}
+#topbar{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;margin:10px auto;max-width:850px}
+.stat{background:#17172a;border:1px solid #444;border-radius:10px;padding:10px 15px}
+#title{font-size:25px;color:#ff3bcb;margin:12px}
+#instructions{color:#ccc;min-height:28px}
+canvas{
+ width:min(94vw,800px);height:auto;max-height:65vh;
+ background:#101020;border:3px solid #00eaff;border-radius:12px;
+ box-shadow:0 0 22px #00d9ff;touch-action:none
 }
-.intro-copy{max-width:440px;line-height:2;color:#b1c2c7;margin:25px 0}
-.kicker{font-size:11px;letter-spacing:5px;color:#72f9d1;margin-bottom:20px}
-#start{margin-top:15px}
-#questionText{font-size:clamp(23px,6vw,38px);max-width:600px;line-height:1.5}
-#countdown{font-size:36px;color:#ff5269;margin:20px}
-.answers{display:flex;gap:14px;margin-top:12px}
-.answers button{min-width:105px}
-#gameScreen{gap:9px;background:linear-gradient(#b8dce2,#dcebdc 65%,#8cae9c)}
-#gameScreen.dark{
- background:linear-gradient(#111522,#241c31 65%,#17121d);
+#controls{margin:8px}
+#message{font-size:20px;min-height:30px;color:#ffe45c;margin:8px}
+#scare{
+ display:none;position:fixed;inset:0;z-index:99;background:#000;
+ align-items:center;justify-content:center;flex-direction:column
 }
-.hud{
- width:min(94vw,440px);display:flex;
- justify-content:space-between;color:#142c35;
- font-size:13px;font-weight:bold;
+#scareFace{
+ width:min(75vw,440px);height:min(75vw,440px);border-radius:50%;
+ background:radial-gradient(circle at 50% 45%,#eee 0 5%,#777 15%,#171717 48%,#000 70%);
+ position:relative;animation:shake .07s infinite;
+ box-shadow:0 0 50px red
 }
-.dark .hud{color:#ffb5c3}
-#gameCanvas{
- width:min(94vw,440px);
- height:auto;max-height:66vh;
- border:2px solid #344d54;border-radius:8px;
- background:#b8dce2;
- box-shadow:0 8px 35px #0005;
- touch-action:none;
-}
-.dark #gameCanvas{border-color:#ff365b}
-#gameHint{font-size:12px;color:#243b42}
-.dark #gameHint{color:#ffd4dc}
-#tapButton{
- background:#e9fff7;color:#173c36;
- border:1px solid #4a9d8b;
- padding:12px 30px;min-width:150px;
-}
-.dark #tapButton{background:#3a101e;color:white;border-color:#ff365b}
-#levelBar{width:min(94vw,440px);height:5px;background:#81999a;border-radius:5px}
-#levelFill{height:100%;width:0;background:#43e9a6;transition:width .2s}
-#glitch{
- position:absolute;inset:0;pointer-events:none;
- opacity:0;z-index:20;
- background:repeating-linear-gradient(transparent 0 3px,#ff003322 4px);
-}
-#glitch.on{opacity:1;animation:glitch .12s infinite}
-body.shake{animation:shake .12s infinite}
-@keyframes glitch{
- 0%{transform:translate(0)}
- 25%{transform:translate(-5px,2px);filter:hue-rotate(90deg)}
- 50%{transform:translate(5px,-2px);filter:invert(.3)}
- 75%{transform:translate(-2px,1px)}
-}
-@keyframes shake{
- 0%{transform:translate(0)}
- 25%{transform:translate(-6px,3px)}
- 50%{transform:translate(6px,-3px)}
- 75%{transform:translate(-4px,-2px)}
-}
-#scareScreen{background:#000;z-index:40}
-#scareArt{
- width:min(88vw,430px);aspect-ratio:1;
- position:relative;overflow:hidden;border-radius:48%;
- background:
- radial-gradient(ellipse at 50% 35%,#d1c5b7 0%,#776b68 18%,#282020 48%,#050303 72%);
- box-shadow:0 0 100px #e00028;
- animation:face .13s infinite;
- filter:contrast(1.35);
-}
-@keyframes face{
- 0%{transform:scale(1) rotate(-1deg)}
- 50%{transform:scale(1.09) rotate(1deg)}
- 100%{transform:scale(1) rotate(-1deg)}
-}
-.eye{
- position:absolute;top:31%;width:25%;height:18%;
- background:radial-gradient(ellipse,#000 45%,#250000 75%);
- border-radius:50%;box-shadow:0 0 25px red;
-}
-.eye:after{
- content:"";position:absolute;left:40%;top:30%;
- width:20%;height:40%;border-radius:50%;
- background:#ff001e;box-shadow:0 0 18px red;
-}
-.eye.left{left:12%}.eye.right{right:12%}
-.nose{
- position:absolute;left:42%;top:40%;
- width:16%;height:23%;
- background:linear-gradient(90deg,#181111,#9a7770,#1a1111);
- clip-path:polygon(50% 0,100% 100%,0 100%);
-}
-.mouth{
- position:absolute;left:24%;top:63%;
- width:52%;height:25%;border-radius:50%;
- background:#080000;border:5px solid #390008;
- box-shadow:0 0 25px #ff001e;
-}
-.teeth{
- position:absolute;left:9%;top:4%;width:82%;height:17%;
- background:repeating-linear-gradient(90deg,#eee 0 9px,#5b4b4b 10px 12px);
-}
-#scareText{
- color:red;font-size:clamp(28px,8vw,60px);
- font-weight:900;margin-top:25px;
- text-shadow:0 0 25px red;
- animation:glitch .15s infinite;
-}
-#ending{background:radial-gradient(circle,#230812,#030306 75%)}
-#ending h1{font-size:clamp(35px,9vw,65px);color:#ff3358;text-shadow:0 0 30px red}
-#ending button{margin-top:25px;border-color:#ff3358;background:#270b13;color:white}
-@media(max-height:650px){
- #gameCanvas{width:min(75vw,360px);max-height:54vh}
- #tapButton{padding:9px 24px}
- .intro-copy{margin:12px 0}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}
-}
+.eye{position:absolute;top:31%;width:19%;height:22%;background:#fff;border-radius:50%;box-shadow:0 0 25px red}
+.eye:after{content:"";position:absolute;left:35%;top:20%;width:40%;height:65%;background:#b00000;border-radius:50%}
+.eye.left{left:20%}.eye.right{right:20%}
+.mouth{position:absolute;left:29%;top:60%;width:42%;height:27%;background:#050000;border-radius:50% 50% 45% 45%;border:5px solid #aaa}
+.teeth{position:absolute;top:0;left:8%;width:84%;height:18%;background:repeating-linear-gradient(90deg,#fff 0 10px,#222 10px 14px)}
+#scareText{font-size:clamp(30px,7vw,65px);color:red;font-weight:900;text-shadow:0 0 20px red}
+@keyframes shake{0%{transform:translate(3px,-3px) rotate(2deg)}50%{transform:translate(-4px,4px) rotate(-2deg)}100%{transform:translate(2px,2px)}}
+#result{display:none;padding:25px}
+.small{color:#aaa;font-size:13px}
 </style>
 </head>
 <body>
-<div id="glitch"></div>
-<!-- START -->
-<section id="intro" class="screen active">
- <div class="kicker">UNKNOWN CONNECTION // 00:00</div>
- <div class="logo">NIGHTFLIGHT<span class="red">.EXE</span></div>
- <div class="intro-copy">
-  Ein kleines Spiel zum Entspannen.<br>
-  Nichts Besonderes. Nur ein paar Hindernisse.<br><br>
-  <span class="green">Keine Sorge. Alles ist unter Kontrolle.</span>
- </div>
- <button id="start">START EXPERIENCE</button>
- <div class="muted" style="margin-top:25px">HEADPHONES RECOMMENDED</div>
-</section>
-<!-- QUESTIONS -->
-<section id="question" class="screen">
- <div class="kicker">PERSONAL SECURITY CHECK</div>
- <div id="questionText">Bist du allein gerade?</div>
- <div id="countdown">10</div>
- <div class="answers">
-  <button id="answerYes">JA</button>
-  <button id="answerNo">NEIN</button>
- </div>
- <div class="muted" style="margin-top:20px">Du hast maximal 10 Sekunden.</div>
-</section>
-<!-- GAME -->
-<section id="gameScreen" class="screen">
- <div class="hud">
-  <span id="levelLabel">LEVEL 1 / 3</span>
-  <span id="scoreLabel">SCORE: 0</span>
-  <span id="bestLabel">BEST: 0</span>
- </div>
- <canvas id="gameCanvas" width="420" height="600"></canvas>
- <div id="levelBar"><div id="levelFill"></div></div>
- <div id="gameHint">Tippe oder drücke SPACE zum Fliegen.</div>
- <button id="tapButton">FLY ↑</button>
- <div class="muted" id="gameSub">LEVEL 1 — THE PEACEFUL SKY</div>
-</section>
-<!-- JUMPSCARE -->
-<section id="scareScreen" class="screen">
- <div id="scareArt">
-  <div class="eye left"></div>
-  <div class="eye right"></div>
-  <div class="nose"></div>
+
+<div id="menu">
+<h1>DR PSYCHOSE MINIGAME</h1>
+<h2>12 Level. 12 Spiele.</h2>
+<p>Eines dürft ihr nicht vergessen...</p>
+<p>Pirat stinkt maximal vergisst das nicht..</p>
+<button onclick="startGame()">SPIEL STARTEN</button>
+<p class="small">Tipp: Ton einschalten. Du wirst ihn vielleicht bereuen.</p>
+</div>
+
+<div id="gameArea">
+<div id="topbar">
+ <div class="stat">LEVEL: <b id="level">1</b>/12</div>
+ <div class="stat">PUNKTE: <b id="score">0</b></div>
+ <div class="stat">ZEIT: <b id="time">0</b></div>
+</div>
+<div id="title"></div>
+<div id="instructions"></div>
+<canvas id="canvas" width="800" height="500"></canvas>
+<div id="message"></div>
+<div id="controls">
+ <button onclick="move(-1)">◀</button>
+ <button onclick="action()">AKTION</button>
+ <button onclick="move(1)">▶</button>
+</div>
+<button onclick="quitGame()" style="background:#ff4545;box-shadow:0 0 12px red">Aufgeben</button>
+</div>
+
+<div id="result">
+<h1>DU HAST ES GESCHAFFT?!</h1>
+<h2>12 von 12 Level abgeschlossen.</h2>
+<p>Du bist offiziell nicht normal. Glückwunsch. 🏆</p>
+<button onclick="startGame()">NOCHMAL SPIELEN</button>
+</div>
+
+<div id="scare">
+ <div id="scareFace">
+  <div class="eye left"></div><div class="eye right"></div>
   <div class="mouth"><div class="teeth"></div></div>
  </div>
- <div id="scareText">I SEE YOU.</div>
-</section>
-<!-- END -->
-<section id="ending" class="screen">
- <div class="kicker">CONNECTION LOST</div>
- <h1>GAME OVER.</h1>
- <div class="intro-copy">
-  Du dachtest, das wäre nur ein kleines Spiel.<br><br>
-  <span class="red">THE GAME WAS NEVER THE PROBLEM.</span>
- </div>
- <div id="finalScore" class="green"></div>
- <button id="restart">TRY AGAIN</button>
- <div class="muted" style="margin-top:22px">NIGHTFLIGHT.EXE // SESSION TERMINATED</div>
-</section>
+ <div id="scareText">DU HAST VERLOREN.</div>
+</div>
+
 <script>
-"use strict";
-const $ = id => document.getElementById(id);
-const screens = ["intro","question","gameScreen","scareScreen","ending"];
-function show(id){
- screens.forEach(s => $(s).classList.remove("active"));
- $(id).classList.add("active");
-}
-let audio = null;
-function initAudio(){
- if(!audio){
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if(AC) audio = new AC();
- }
- if(audio && audio.state==="suspended") audio.resume();
-}
-function tone(freq,duration,type="sine",volume=.08,endFreq=null){
- if(!audio)return;
- const o=audio.createOscillator(),g=audio.createGain();
- o.type=type;
- o.frequency.setValueAtTime(freq,audio.currentTime);
- if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),audio.currentTime+duration);
- g.gain.setValueAtTime(volume,audio.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
- o.connect(g);g.connect(audio.destination);
- o.start();o.stop(audio.currentTime+duration);
-}
-function ambientSound(){
- if(!audio)return;
- tone(110,1.8,"sine",.025,80);
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const W=800,H=500;
+let level=0,score=0,time=0,playing=false,ended=false;
+let objects=[],player={},target={},sequence=[],inputSeq=[];
+let timer=null,raf=null,last=0,frame=0,mode="",keys={};
+let audioCtx=null,scareTimeout=null;
+
+const levels=[
+ ["🎯 ZIELSCHEIBEN","Klicke 8 Zielscheiben an, bevor die Zeit abläuft.","targets",25],
+ ["⚡ REAKTIONSTEST","Warte auf GRÜN und klicke so schnell du kannst.","reaction",12],
+ ["🧠 MEMORY","Merke dir die Reihenfolge und wiederhole sie mit den Tasten 1–4.","memory",25],
+ ["🧮 MATHE-CHAOS","Löse 5 Rechenaufgaben. Tippe die Antwort und drücke Enter.","math",30],
+ ["👾 DODGE","Weiche den roten Gegnern aus. Bewege dich mit A/D oder ◀ ▶.","dodge",25],
+ ["💎 COIN RUSH","Sammle 10 Münzen und weiche den Bomben aus.","coins",30],
+ ["🏓 MINI PONG","Halte den Ball im Spiel. Bewege den Schläger mit Maus oder ◀ ▶.","pong",30],
+ ["🔨 WHACK-A-MOLE","Klicke 10 Maulwürfe an, bevor sie verschwinden.","whack",25],
+ ["🎵 RHYTHMUS-TEST","Drücke Leertaste, wenn der Kreis den Ring erreicht.","rhythm",25],
+ ["🏃 GLITCH RUNNER","Springe über Hindernisse. Leertaste oder ↑ zum Springen.","runner",30],
+ ["🌀 LABYRINTH","Finde den grünen Ausgang mit WASD oder den Pfeiltasten.","maze",40],
+ ["👹 FINAL BOSS","Überlebe den Angriff und triff den Boss 15-mal!","boss",40]
+];
+
+function sound(freq=440,duration=.12,type="sine",volume=.08){
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.value=volume;
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  o.stop(audioCtx.currentTime+duration);
+ }catch(e){}
 }
 function scream(){
- if(!audio)return;
- // Synthetischer Schrei plus Rauschen, ohne externe Audiodatei.
- const duration=1.65;
- const buffer=audio.createBuffer(1,audio.sampleRate*duration,audio.sampleRate);
- const data=buffer.getChannelData(0);
- for(let i=0;i<data.length;i++){
-  data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,1.5);
- }
- const noise=audio.createBufferSource();
- noise.buffer=buffer;
- const filter=audio.createBiquadFilter();
- filter.type="bandpass";filter.frequency.value=1500;filter.Q.value=.7;
- const gain=audio.createGain();
- gain.gain.setValueAtTime(.001,audio.currentTime);
- gain.gain.linearRampToValueAtTime(.23,audio.currentTime+.08);
- gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
- noise.connect(filter);filter.connect(gain);gain.connect(audio.destination);
- noise.start();noise.stop(audio.currentTime+duration);
- tone(280,1.5,"sawtooth",.13,1450);
- tone(70,1.4,"square",.10,45);
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  audioCtx.resume();
+  let len=audioCtx.sampleRate*1.6;
+  let buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  let data=buffer.getChannelData(0);
+  for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/len,.5);
+  let src=audioCtx.createBufferSource(),gain=audioCtx.createGain();
+  let filter=audioCtx.createBiquadFilter();
+  filter.type="bandpass";filter.frequency.value=1300;
+  src.buffer=buffer;src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(.9,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.01,audioCtx.currentTime+1.6);
+  src.start();
+  let osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+  osc.type="sawtooth";osc.frequency.setValueAtTime(900,audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(100,audioCtx.currentTime+1.2);
+  g.gain.value=.15;osc.connect(g);g.connect(audioCtx.destination);osc.start();
+  osc.stop(audioCtx.currentTime+1.3);
+ }catch(e){}
 }
-function glitch(ms=900){
- $("glitch").classList.add("on");
- document.body.classList.add("shake");
- setTimeout(()=>{
-  $("glitch").classList.remove("on");
-  document.body.classList.remove("shake");
- },ms);
-}
-/* QUESTIONS */
-let questionTimer=null;
-let seconds=10;
-$("start").addEventListener("click",()=>{
- initAudio();
- show("question");
- seconds=10;
- $("countdown").textContent=seconds;
- questionTimer=setInterval(()=>{
-  seconds--;
-  $("countdown").textContent=seconds;
-  if(seconds<=0)finishQuestions();
- },1000);
-});
-function finishQuestions(){
- if(questionTimer){clearInterval(questionTimer);questionTimer=null}
- show("gameScreen");
- startGame();
-}
-$("answerYes").addEventListener("click",finishQuestions);
-$("answerNo").addEventListener("click",finishQuestions);
-/* GAME */
-const canvas=$("gameCanvas");
-const ctx=canvas.getContext("2d");
-const W=420,H=600;
-let bird, pipes, score, level, frame;
-let running=false, raf=0;
-let best=0;
-let lastPipe=0;
-let gameTime=0;
-let scareTimeout=null;
-try{best=Number(localStorage.getItem("nightflightBest")||0)}catch(e){best=0}
-const levelNames=[
- "THE PEACEFUL SKY",
- "SOMETHING IS WRONG",
- "WELCOME TO HELL"
-];
 function startGame(){
- if(raf)cancelAnimationFrame(raf);
- if(scareTimeout)clearTimeout(scareTimeout);
- level=1;score=0;frame=0;gameTime=0;
- pipes=[];lastPipe=0;
- bird={x:100,y:280,vy:0,r:14};
- running=true;
- $("gameScreen").classList.remove("dark");
- updateHUD();
- $("gameSub").textContent="LEVEL 1 — "+levelNames[0];
- $("gameHint").textContent="Tippe oder drücke SPACE zum Fliegen.";
- $("tapButton").textContent="FLY ↑";
- show("gameScreen");
- ambientSound();
+ document.getElementById("menu").style.display="none";
+ document.getElementById("result").style.display="none";
+ document.getElementById("gameArea").style.display="block";
+ level=0;score=0;nextLevel();
+}
+function nextLevel(){
+ if(level>=levels.length){winGame();return}
+ clearInterval(timer);cancelAnimationFrame(raf);
+ ended=false;playing=true;time=levels[level][3];frame=0;
+ objects=[];sequence=[];inputSeq=[];keys={};
+ mode=levels[level][2];
+ document.getElementById("level").textContent=level+1;
+ document.getElementById("score").textContent=score;
+ document.getElementById("time").textContent=time;
+ document.getElementById("title").textContent=levels[level][0];
+ document.getElementById("instructions").textContent=levels[level][1];
+ document.getElementById("message").textContent="";
+ initMode();
  draw();
+ timer=setInterval(()=>{
+  if(!playing)return;
+  time--;document.getElementById("time").textContent=time;
+  if(time<=0)fail();
+ },1000);
+ last=performance.now();raf=requestAnimationFrame(loop);
+}
+function initMode(){
+ player={x:400,y:430,w:55,h:20,vx:0,vy:0};
+ if(mode==="targets"||mode==="whack"){
+  for(let i=0;i<(mode==="targets"?8:10);i++)spawnTarget();
+ }
+ if(mode==="reaction"){target={x:400,y:250,state:"wait",delay:2+Math.random()*4,elapsed:0};}
+ if(mode==="memory"){
+  for(let i=0;i<5;i++)sequence.push(1+Math.floor(Math.random()*4));
+  showSequence();
+ }
+ if(mode==="math")newMath();
+ if(mode==="dodge"||mode==="coins"||mode==="boss"){
+  player.x=400;player.y=430;
+  if(mode==="boss")target={x:400,y:90,hp:15};
+ }
+ if(mode==="pong"){target={x:400,y:200,vx:4,vy:3};player.x=400;}
+ if(mode==="rhythm"){target={x:400,y:250,r:20};}
+ if(mode==="runner"){player.x=120;player.y=390;player.vy=0;objects=[];}
+ if(mode==="maze"){player.x=40;player.y=40;target={x:740,y:440};}
+}
+function spawnTarget(){
+ objects.push({x:70+Math.random()*660,y:70+Math.random()*360,r:25,life:mode==="whack"?2:99});
+}
+function showSequence(){
+ document.getElementById("message").textContent="Merke: "+sequence.join("  ");
+ setTimeout(()=>{if(playing&&mode==="memory")document.getElementById("message").textContent="Jetzt wiederholen: 1–4";},3000);
+}
+let mathAnswer=0,mathText="";
+function newMath(){
+ let a=1+Math.floor(Math.random()*12),b=1+Math.floor(Math.random()*12);
+ let op=Math.random()<.5?"+":"×";
+ mathAnswer=op==="+"?a+b:a*b;
+ mathText=a+" "+op+" "+b+" = ?";
+ document.getElementById("message").textContent=mathText+"  (Antwort tippen + Enter)";
+}
+function loop(now){
+ if(!playing)return;
+ let dt=Math.min((now-last)/16.67,2);last=now;frame++;
+ update(dt);draw();
  raf=requestAnimationFrame(loop);
 }
-function updateHUD(){
- $("levelLabel").textContent="LEVEL "+level+" / 3";
- $("scoreLabel").textContent="SCORE: "+score;
- $("bestLabel").textContent="BEST: "+best;
- $("levelFill").style.width=(level===1?score/5*100:level===2?(score-5)/7*100:(score-12)/8*100)+"%";
+function update(dt){
+ if(mode==="targets"||mode==="whack"){
+  objects.forEach(o=>{if(mode==="whack")o.life-=dt/60;});
+  objects=objects.filter(o=>o.life>0);
+  if(objects.length===0&&scoreThis>= (mode==="targets"?8:10))complete();
+  if(mode==="whack"&&objects.length===0&&scoreThis<10)spawnTarget();
+ }
+ if(mode==="reaction"){
+  target.elapsed+=dt/60;
+  if(target.state==="wait"&&target.elapsed>target.delay){
+   target.state="go";sound(700,.2);document.getElementById("message").textContent="JETZT KLICKEN!";
+  }
+ }
+ if(mode==="dodge"||mode==="coins"||mode==="boss"){
+  player.x+=player.vx*dt;player.x=Math.max(20,Math.min(780,player.x));
+  if(frame%38===0){
+   if(mode==="coins")objects.push({x:30+Math.random()*740,y:-20,r:14,type:Math.random()<.72?"coin":"bomb",vy:3+Math.random()*2});
+   else objects.push({x:30+Math.random()*740,y:-20,r:20,type:"enemy",vy:4+Math.random()*3});
+  }
+  objects.forEach(o=>o.y+=o.vy*dt);
+  objects=objects.filter(o=>o.y<540);
+  for(let o of objects){
+   if(Math.abs(o.x-player.x)<o.r+20&&Math.abs(o.y-430)<o.r+20){
+    if(mode==="coins"&&o.type==="coin"){o.y=600;score++;sound(800);}
+    else if(mode==="boss"&&o.type==="enemy"){o.y=600;score++;sound(500);}
+    else fail();
+   }
+  }
+  if(mode==="boss"&&frame%80===0)objects.push({x:target.x,y:130,r:18,type:"enemy",vy:6});
+  if(mode==="boss"&&scoreThis>=15)complete();
+  if(mode==="coins"&&scoreThis>=10)complete();
+ }
+ if(mode==="pong"){
+  target.x+=target.vx*dt;target.y+=target.vy*dt;
+  if(target.x<15||target.x>785)target.vx*=-1;
+  if(target.y<15)target.vy*=-1;
+  if(target.y>455){
+   if(Math.abs(target.x-player.x)<75){target.vy=-Math.abs(target.vy);sound(500);}
+   else fail();
+  }
+  if(target.y<player.y-150&&target.y>player.y-190)target.vy*=-1;
+ }
+ if(mode==="rhythm"){
+  target.r=25+Math.abs(Math.sin(frame/12))*140;
+ }
+ if(mode==="runner"){
+  player.vy+=.55*dt;player.y+=player.vy*dt;
+  if(player.y>390){player.y=390;player.vy=0;}
+  if(frame%65===0)objects.push({x:820,y:390,w:35,h:50});
+  objects.forEach(o=>o.x-=6*dt);
+  objects=objects.filter(o=>o.x>-50);
+  for(let o of objects){
+   if(player.x+25>o.x&&player.x-20<o.x+o.w&&player.y+20>o.y)fail();
+  }
+  if(frame>1800)complete();
+ }
+ if(mode==="maze"){
+  player.x+=player.vx*dt;player.y+=player.vy*dt;
+  player.x=Math.max(20,Math.min(780,player.x));player.y=Math.max(20,Math.min(480,player.y));
+  if(player.x>700&&player.y>400)complete();
+ }
+ if(mode==="boss"){
+  target.x=400+Math.sin(frame/40)*250;
+ }
 }
-function flap(){
- if(!running)return;
- bird.vy=-6.1;
- tone(320,.07,"sine",.035,440);
+let scoreThis=0;
+function resetScoreThis(){scoreThis=0}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#101020";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#252545";ctx.lineWidth=1;
+ for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.textAlign="center";
+ if(mode==="targets"||mode==="whack"){
+  objects.forEach(o=>{
+   ctx.fillStyle=mode==="whack"?"#a56b39":"#ff3b65";
+   ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="white";ctx.beginPath();ctx.arc(o.x,o.y,8,0,Math.PI*2);ctx.fill();
+   if(mode==="whack"){ctx.fillStyle="#fff";ctx.font="17px Arial";ctx.fillText("MOLE",o.x,o.y+5)}
+  });
+ }
+ if(mode==="reaction"){
+  ctx.fillStyle=target.state==="go"?"#00ff55":"#a00025";
+  ctx.fillRect(170,120,460,260);
+  ctx.fillStyle="white";ctx.font="40px Arial";
+  ctx.fillText(target.state==="go"?"KLICK!":"NICHT KLICKEN!",400,260);
+ }
+ if(mode==="memory"){
+  for(let i=0;i<4;i++){
+   ctx.fillStyle=["#ff3b65","#00cfff","#7cff43","#ffcc00"][i];
+   ctx.fillRect(180+(i%2)*230,100+Math.floor(i/2)*170,190,130);
+   ctx.fillStyle="#111";ctx.font="42px Arial";ctx.fillText(i+1,275+(i%2)*230,180+Math.floor(i/2)*170);
+  }
+ }
+ if(mode==="math"){
+  ctx.fillStyle="white";ctx.font="60px Arial";ctx.fillText(mathText,400,250);
+ }
+ if(mode==="dodge"||mode==="coins"||mode==="boss"){
+  ctx.fillStyle="#00eaff";ctx.fillRect(player.x-20,410,40,40);
+  ctx.fillStyle="#fff";ctx.font="24px Arial";ctx.fillText("▲",player.x,440);
+  objects.forEach(o=>{
+   ctx.fillStyle=o.type==="coin"?"#ffe600":o.type==="bomb"?"#ff3333":"#ff1744";
+   ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#111";ctx.font="16px Arial";ctx.fillText(o.type==="coin"?"$":"!",o.x,o.y+6);
+  });
+  if(mode==="boss"){
+   ctx.fillStyle="#a00035";ctx.beginPath();ctx.arc(target.x,90,48,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="white";ctx.font="30px Arial";ctx.fillText("👹",target.x,100);
+  }
+ }
+ if(mode==="pong"){
+  ctx.fillStyle="#00eaff";ctx.fillRect(player.x-65,460,130,15);
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(target.x,target.y,12,0,Math.PI*2);ctx.fill();
+ }
+ if(mode==="rhythm"){
+  ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.beginPath();ctx.arc(400,250,150,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="#ff36d8";ctx.beginPath();ctx.arc(400,250,target.r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="white";ctx.font="25px Arial";ctx.fillText("LEERTASTE IM RICHTIGEN MOMENT!",400,450);
+ }
+ if(mode==="runner"){
+  ctx.fillStyle="#00eaff";ctx.fillRect(player.x,player.y,35,40);
+  ctx.fillStyle="#ff3b65";objects.forEach(o=>ctx.fillRect(o.x,o.y,o.w,o.h));
+  ctx.fillStyle="white";ctx.font="22px Arial";ctx.fillText("SPRING!",400,60);
+ }
+ if(mode==="maze"){
+  ctx.fillStyle="#ff3b65";
+  [[160,0,20,350],[300,150,20,350],[440,0,20,350],[580,150,20,350],[0,350,240,20],[320,150,120,20]].forEach(r=>ctx.fillRect(...r));
+  ctx.fillStyle="#00ff6a";ctx.fillRect(700,400,65,65);
+  ctx.fillStyle="#00eaff";ctx.beginPath();ctx.arc(player.x,player.y,15,0,Math.PI*2);ctx.fill();
+ }
+ ctx.fillStyle="white";ctx.font="18px Arial";ctx.fillText("MINIGAME CHAOS.EXE",400,25);
 }
-$("tapButton").addEventListener("pointerdown",e=>{
- e.preventDefault();flap();
-});
+function clickAt(x,y){
+ if(!playing)return;
+ if(mode==="targets"||mode==="whack"){
+  let i=objects.findIndex(o=>Math.hypot(o.x-x,o.y-y)<o.r+10);
+  if(i>=0){objects.splice(i,1);score++;scoreThis++;sound(650,.08);document.getElementById("score").textContent=score;
+   if(scoreThis>=(mode==="targets"?8:10))complete();
+   else if(mode==="whack")spawnTarget();
+  }
+ }
+ if(mode==="reaction"){
+  if(target.state==="wait"){fail();return}
+  complete();
+ }
+ if(mode==="pong")player.x=x;
+ if(mode==="maze"){player.x=x;player.y=y}
+}
 canvas.addEventListener("pointerdown",e=>{
- e.preventDefault();flap();
+ let r=canvas.getBoundingClientRect();
+ let x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+ if(mode==="pong")player.x=x;
+ else if(mode==="maze")clickAt(x,y);
+ else clickAt(x,y);
+});
+function move(dir){
+ if(!playing)return;
+ if(mode==="dodge"||mode==="coins"||mode==="boss")player.x+=dir*45;
+ if(mode==="pong")player.x+=dir*55;
+ if(mode==="maze"){player.x+=dir*25;}
+}
+function action(){
+ if(!playing)return;
+ if(mode==="runner"&&player.y>=390)player.vy=-12;
+ if(mode==="rhythm")rhythmHit();
+ if(mode==="reaction")clickAt(400,250);
+}
+function rhythmHit(){
+ if(mode!=="rhythm")return;
+ if(target.r>125&&target.r<155){score+=2;scoreThis++;sound(850);document.getElementById("score").textContent=score;
+  if(scoreThis>=5)complete();
+ }else fail();
+}
+function complete(){
+ if(!playing)return;
+ playing=false;clearInterval(timer);cancelAnimationFrame(raf);
+ score+=10;document.getElementById("score").textContent=score;
+ sound(900,.2);
+ document.getElementById("message").textContent="LEVEL GESCHAFFT! +10 Punkte";
+ setTimeout(()=>{level++;resetScoreThis();nextLevel()},1100);
+}
+function fail(){
+ if(!playing)return;
+ playing=false;clearInterval(timer);cancelAnimationFrame(raf);
+ scare();
+}
+function scare(){
+ document.getElementById("scare").style.display="flex";
+ scream();
+ scareTimeout=setTimeout(()=>{
+  document.getElementById("scare").style.display="none";
+  document.getElementById("title").textContent="GAME OVER";
+  document.getElementById("instructions").textContent="Du bist bei Level "+(level+1)+" gescheitert.";
+  document.getElementById("message").innerHTML='<button onclick="retry()">NOCHMAL VERSUCHEN</button> <button onclick="startGame()">VON VORNE</button>';
+ },1700);
+}
+function retry(){
+ clearTimeout(scareTimeout);
+ document.getElementById("scare").style.display="none";
+ resetScoreThis();nextLevel();
+}
+function winGame(){
+ playing=false;clearInterval(timer);cancelAnimationFrame(raf);
+ document.getElementById("gameArea").style.display="none";
+ document.getElementById("result").style.display="block";
+ sound(1000,.4);
+}
+function quitGame(){
+ playing=false;clearInterval(timer);cancelAnimationFrame(raf);
+ document.getElementById("gameArea").style.display="none";
+ document.getElementById("menu").style.display="block";
+}
+document.addEventListener("keydown",e=>{
+ if(!playing)return;
+ if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")move(-1);
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")move(1);
+ if(e.key===" "||e.key==="ArrowUp"||e.key.toLowerCase()==="w")action();
+ if(mode==="memory"&&["1","2","3","4"].includes(e.key)){
+  inputSeq.push(Number(e.key));
+  let i=inputSeq.length-1;
+  if(inputSeq[i]!==sequence[i]){fail();return}
+  sound(400+Number(e.key)*100);
+  if(inputSeq.length===sequence.length)complete();
+ }
+ if(mode==="math"&&/^[0-9]$/.test(e.key)){
+  mathText=mathText==="?"?e.key:mathText+e.key;
+  document.getElementById("message").textContent="Deine Antwort: "+mathText;
+ }
+ if(mode==="math"&&e.key==="Enter"){
+  let val=Number(mathText.replace(/^.*=\s*/,""));
+  if(val===mathAnswer){scoreThis++;score++;document.getElementById("score").textContent=score;
+   if(scoreThis>=5)complete();else newMath();
+  }else fail();
+ }
+});
+canvas.addEventListener("mousemove",e=>{
+ if(mode==="pong"&&playing){
+  let r=canvas.getBoundingClientRect();player.x=(e.clientX-r.left)*W/r.width;
+ }
 });
 document.addEventListener("keydown",e=>{
- if(!$("gameScreen").classList.contains("active"))return;
- if(["Space","ArrowUp","ArrowDown","KeyW"].includes(e.code)){
-  e.preventDefault();flap();
- }
-});
-function spawnPipe(){
- const gap=level===1?175:level===2?150:130;
- const margin=90;
- const top=margin+Math.random()*(H-gap-margin*2);
- pipes.push({x:W+10,top,gap,passed:false});
-}
-function setLevel(newLevel){
- if(newLevel===level)return;
- level=newLevel;
- $("gameScreen").classList.toggle("dark",level>=2);
- $("gameSub").textContent="LEVEL "+level+" — "+levelNames[level-1];
- $("gameHint").textContent=level===2
-  ?"Warum flackert der Himmel?"
-  :"DU SOLLTEST NICHT HIER SEIN.";
- glitch(1000);
- tone(80,1,"sawtooth",.08,35);
- updateHUD();
-}
-function loop(){
- if(!running)return;
- frame++;
- gameTime++;
- const gravity=level===1?.27:level===2?.32:.36;
- bird.vy+=gravity;
- bird.y+=bird.vy;
- const speed=level===1?2.8:level===2?3.5:4.2;
- const gap=level===1?175:level===2?150:130;
- if(frame-lastPipe>(level===1?105:level===2?92:80)){
-  spawnPipe();lastPipe=frame;
- }
- pipes.forEach(p=>{
-  p.x-=speed;
-  if(!p.passed && p.x+58<bird.x){
-   p.passed=true;
-   score++;
-   tone(650,.1,"sine",.06);
-   updateHUD();
-   if(score===5)setLevel(2);
-   if(score===12)setLevel(3);
-   if(score===20){
-    running=false;
-    cancelAnimationFrame(raf);
-    $("gameHint").textContent="YOU MADE IT...";
-    setTimeout(finalWin,700);
-    return;
-   }
-  }
-  if(bird.x+bird.r>p.x && bird.x-bird.r<p.x+58){
-   if(bird.y-bird.r<p.top || bird.y+bird.r>p.top+p.gap){
-    die();return;
-   }
-  }
- });
- pipes=pipes.filter(p=>p.x>-80);
- if(bird.y-bird.r<0 || bird.y+bird.r>H){
-  die();return;
- }
- // The game becomes increasingly unsettling.
- if(level>=2 && frame%100===0)glitch(250);
- if(level===3 && frame%65===0){
-  $("gameHint").textContent=["RUN.","IT'S CLOSE.","DON'T STOP.","FLY."][Math.floor(Math.random()*4)];
- }
- draw();
- raf=requestAnimationFrame(loop);
-}
-function draw(){
- const dark=level>=2;
- const sky=ctx.createLinearGradient(0,0,0,H);
- if(level===1){
-  sky.addColorStop(0,"#a8e3e7");
-  sky.addColorStop(1,"#e3f2d8");
- }else if(level===2){
-  sky.addColorStop(0,"#242b48");
-  sky.addColorStop(1,"#62506c");
- }else{
-  sky.addColorStop(0,"#090711");
-  sky.addColorStop(1,"#310b20");
- }
- ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- // Background stars / drifting shapes
- for(let i=0;i<22;i++){
-  const x=(i*83-frame*(dark?.3:.12)+W*3)%W;
-  const y=(i*47)%H;
-  ctx.fillStyle=dark?"#ff8baf66":"#ffffff99";
-  ctx.fillRect(x,y,2,2);
- }
- // Ground
- ctx.fillStyle=level===1?"#79b9a0":level===2?"#34253d":"#180916";
- ctx.fillRect(0,H-22,W,22);
- // Pipes
- pipes.forEach(p=>{
-  const color=level===1?"#4ba78a":level===2?"#a94e77":"#bd153c";
-  ctx.fillStyle=color;
-  ctx.shadowColor=dark?"#ff174e":"#4ba78a";
-  ctx.shadowBlur=dark?15:3;
-  ctx.fillRect(p.x,0,58,p.top);
-  ctx.fillRect(p.x,p.top+p.gap,58,H-p.top-p.gap-22);
-  ctx.shadowBlur=0;
-  ctx.fillStyle=dark?"#e99ab3":"#a5e0c3";
-  ctx.fillRect(p.x-5,p.top-15,68,15);
-  ctx.fillRect(p.x-5,p.top+p.gap,68,15);
- });
- // Bird
- ctx.save();
- ctx.translate(bird.x,bird.y);
- ctx.rotate(Math.max(-.5,Math.min(.7,bird.vy*.07)));
- ctx.fillStyle=level===3?"#ff365f":"#fff2a1";
- ctx.shadowColor=level===3?"red":"#fff";
- ctx.shadowBlur=12;
- ctx.beginPath();ctx.ellipse(0,0,17,13,0,0,Math.PI*2);ctx.fill();
- ctx.shadowBlur=0;
- ctx.fillStyle="#222";
- ctx.beginPath();ctx.arc(7,-4,2.5,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#ff9d49";
- ctx.beginPath();ctx.moveTo(14,1);ctx.lineTo(24,5);ctx.lineTo(14,8);ctx.fill();
- ctx.restore();
- // Level 3 red vignette
- if(level===3){
-  const v=ctx.createRadialGradient(W/2,H/2,120,W/2,H/2,390);
-  v.addColorStop(0,"transparent");
-  v.addColorStop(1,"#ff002c55");
-  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
- }
-}
-function die(){
- if(!running)return;
- running=false;
- cancelAnimationFrame(raf);
- $("gameHint").textContent="SIGNAL LOST...";
- setTimeout(showJumpscare,250);
-}
-function showJumpscare(){
- show("scareScreen");
- $("scareText").textContent=level===1?"YOU FELL.":level===2?"I'M STILL HERE.":"YOU SHOULD HAVE STOPPED.";
- scream();
- glitch(1700);
- scareTimeout=setTimeout(()=>{
-  show("ending");
-  $("finalScore").textContent="YOUR SCORE: "+score+" / 20";
- },2300);
-}
-function finalWin(){
- show("scareScreen");
- $("scareText").textContent="YOU THOUGHT YOU WON.";
- scream();
- glitch(1800);
- scareTimeout=setTimeout(()=>{
-  show("ending");
-  $("finalScore").textContent="SCORE: "+score+" — BUT IT FOUND YOU.";
- },2500);
-}
-$("restart").addEventListener("click",()=>{
- if(scareTimeout)clearTimeout(scareTimeout);
- if(raf)cancelAnimationFrame(raf);
- running=false;
- $("glitch").classList.remove("on");
- document.body.classList.remove("shake");
- show("intro");
+ if(mode==="runner"&&playing&&(e.key===" "||e.key==="ArrowUp")&&player.y>=390)player.vy=-12;
 });
 </script>
 </body>
