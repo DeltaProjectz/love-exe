@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERATION LOVE.EXE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Special+Elite&display=swap');
+
+:root {
+    --red: #ff1010;
+    --darkred: #650000;
+    --black: #030303;
+    --green: #00ff66;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #030303;
+    color: white;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background:
+        radial-gradient(ellipse, #250000 0%, #080000 45%, #000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.logo {
+    color: var(--red);
+    font-size: clamp(28px, 7vw, 65px);
+    text-shadow: 0 0 15px red, 0 0 40px darkred;
+    letter-spacing: 5px;
+    animation: glitch 2s infinite;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-top: 20px;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.warning {
+    color: #ff2929;
+    margin-top: 45px;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.start-button {
+    margin-top: 45px;
+    padding: 17px 45px;
+    color: white;
+    background: #700000;
+    border: 1px solid red;
+    box-shadow: 0 0 25px #ff000055;
+    font-size: 18px;
+    transition: .2s;
+}
+
+.start-button:hover {
+    background: red;
+    box-shadow: 0 0 40px red;
+}
+
+#game {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #170000, #000 70%);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+}
+
+.game-title {
+    color: red;
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-bottom: 50px;
+}
+
+.question {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(28px, 6vw, 55px);
+    max-width: 800px;
+    line-height: 1.4;
+    text-shadow: 0 0 20px #ff000055;
+}
+
+.buttons {
+    display: flex;
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.answer {
+    padding: 15px 45px;
+    font-size: 20px;
+    background: transparent;
+    border: 1px solid;
+    transition: .2s;
+}
+
+#yes {
+    color: #00ff88;
+    border-color: #00ff88;
+}
+
+#yes:hover {
+    background: #00ff88;
+    color: black;
+    box-shadow: 0 0 30px #00ff88;
+}
+
+#no {
+    color: red;
+    border-color: red;
+}
+
+#no:hover {
+    background: red;
+    color: white;
+    box-shadow: 0 0 30px red;
+}
+
+#horror {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: black;
+    overflow: hidden;
+    text-align: center;
+}
+
+#horror.active {
+    display: block;
+}
+
+.scanlines {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    opacity: .2;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        #ff0000 4px
+    );
+}
+
+.noise {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+
+#terminal {
+    position: absolute;
+    top: 8%;
+    left: 5%;
+    width: 90%;
+    height: 75%;
+    text-align: left;
+    color: #ff3333;
+    font-size: clamp(11px, 2vw, 17px);
+    line-height: 1.7;
+    overflow: hidden;
+    text-shadow: 0 0 8px red;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#status {
+    position: absolute;
+    bottom: 8%;
+    width: 100%;
+    color: red;
+    font-size: 14px;
+    letter-spacing: 4px;
+    animation: pulse .5s infinite alternate;
+}
+
+#jumpscare {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    z-index: 30;
+}
+
+#jumpscare.show {
+    display: flex;
+    animation: jumpFlash .12s infinite;
+}
+
+.face {
+    width: min(75vw, 430px);
+    height: min(75vw, 430px);
+    border-radius: 50%;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 35%, #aaa 0%, #555 18%, #111 55%, #000 75%);
+    box-shadow: 0 0 80px red;
+    transform: scale(1.1);
+    filter: contrast(1.5);
+}
+
+.face:before,
+.face:after {
+    content: "";
+    position: absolute;
+    top: 35%;
+    width: 23%;
+    height: 14%;
+    background: #000;
+    border-radius: 50%;
+    box-shadow: 0 0 15px red;
+}
+
+.face:before {
+    left: 17%;
+}
+
+.face:after {
+    right: 17%;
+}
+
+.mouth {
+    position: absolute;
+    width: 45%;
+    height: 25%;
+    background: #050000;
+    left: 27.5%;
+    top: 62%;
+    border-radius: 50% 50% 40% 40%;
+    border: 3px solid #500000;
+    box-shadow: 0 0 20px red;
+}
+
+.teeth {
+    position: absolute;
+    left: 5%;
+    top: 0;
+    width: 90%;
+    height: 25%;
+    background: repeating-linear-gradient(
+        90deg,
+        white 0px,
+        white 10px,
+        #111 11px,
+        #111 13px
+    );
+}
+
+.big-text {
+    position: absolute;
+    inset: 0;
+    z-index: 35;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: #080000;
+    color: red;
+    font-size: clamp(25px, 7vw, 70px);
+    text-shadow: 0 0 30px red;
+    padding: 20px;
+}
+
+.big-text.show {
+    display: flex;
+}
+
+.big-text small {
+    font-size: 15px;
+    margin-top: 25px;
+    color: white;
+}
+
+#flash {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: red;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#final {
+    position: absolute;
+    inset: 0;
+    z-index: 70;
+    background: black;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+}
+
+#final.show {
+    display: flex;
+}
+
+.final-title {
+    color: red;
+    font-size: clamp(25px, 7vw, 65px);
+    text-shadow: 0 0 25px red;
+    animation: glitch 1s infinite;
+}
+
+.final-message {
+    margin-top: 35px;
+    color: white;
+    font-family: 'Special Elite', serif;
+    font-size: clamp(18px, 4vw, 30px);
+    line-height: 1.7;
+}
+
+#restart {
+    margin-top: 40px;
+    padding: 13px 30px;
+    border: 1px solid red;
+    color: red;
+    background: transparent;
+}
+
+#restart:hover {
+    background: red;
+    color: white;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-4px, 2px); }
+    94% { transform: translate(4px, -2px); }
+    96% { transform: translate(-2px, 1px); }
+}
+
+@keyframes pulse {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes jumpFlash {
+    0% { transform: scale(1); filter: contrast(1); }
+    50% { transform: scale(1.06); filter: contrast(2) brightness(2); }
+    100% { transform: scale(1); filter: contrast(1); }
+}
+
+@keyframes shake {
+    0% { transform: translate(0,0); }
+    20% { transform: translate(-8px,5px); }
+    40% { transform: translate(8px,-5px); }
+    60% { transform: translate(-6px,-3px); }
+    80% { transform: translate(6px,3px); }
+    100% { transform: translate(0,0); }
+}
+
+body.shaking {
+    animation: shake .12s infinite;
+}
+
+@media(max-width: 500px) {
+    .buttons {
+        gap: 12px;
+    }
+
+    .answer {
+        padding: 13px 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<section id="intro">
+    <div class="logo">LOVE.EXE</div>
+
+    <div class="subtitle">OPERATION: UNKNOWN ENTITY</div>
+
+    <div class="warning">
+        ⚠ CLASSIFIED SYSTEM ⚠<br><br>
+        THIS EXPERIENCE CONTAINS HORROR EFFECTS.<br>
+        SOUND AND FLASHING VISUALS MAY OCCUR.<br><br>
+        PROCEED ONLY IF YOU WANT TO PLAY.
+    </div>
+
+    <button class="start-button" id="start">
+        INITIALIZE SYSTEM
+    </button>
+</section>
+
+<!-- QUESTION -->
+
+<section id="game">
+    <div class="game-title">LOVE.EXE // PERSONAL QUESTION</div>
+
+    <div class="question">
+        Would you sleep with me?
+    </div>
+
+    <div class="buttons">
+        <button class="answer" id="yes">YES</button>
+        <button class="answer" id="no">NO</button>
+    </div>
+</section>
+
+<!-- HORROR -->
+
+<section id="horror">
+
+    <div class="noise"></div>
+    <div class="scanlines"></div>
+
+    <div id="terminal"></div>
+
+    <div id="status">SYSTEM INITIALIZING...</div>
+
+    <div id="jumpscare">
+        <div class="face">
+            <div class="mouth">
+                <div class="teeth"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="big-text" id="bigText">
+        <div id="bigMessage">DON'T LOOK AWAY.</div>
+        <small id="smallMessage">SYSTEM FAILURE</small>
+    </div>
+
+    <div id="flash"></div>
+
+    <div id="final">
+        <div class="final-title">SYSTEM RESTORED.</div>
+
+        <div class="final-message">
+            You survived.<br><br>
+            But you really thought<br>
+            you could just say NO? ❤️<br><br>
+            <span style="color:red">LOVE.EXE WILL REMEMBER.</span>
+        </div>
+
+        <button id="restart">RESTART EXPERIENCE</button>
+
+        <small style="margin-top:20px;color:#666;font-size:10px">
+            This was a fictional horror simulation. No device access occurred.
+        </small>
+    </div>
+
+</section>
+
+<script>
+const intro = document.getElementById("intro");
+const game = document.getElementById("game");
+const horror = document.getElementById("horror");
+
+const terminal = document.getElementById("terminal");
+const statusText = document.getElementById("status");
+const jumpscare = document.getElementById("jumpscare");
+const bigText = document.getElementById("bigText");
+const bigMessage = document.getElementById("bigMessage");
+const smallMessage = document.getElementById("smallMessage");
+const flash = document.getElementById("flash");
+const finalScreen = document.getElementById("final");
+
+let audioContext;
+let timers = [];
+let running = false;
+let terminalInterval;
+let soundEnabled = true;
+
+function later(fn, ms) {
+    const id = setTimeout(fn, ms);
+    timers.push(id);
+}
+
+function clearAll() {
+    timers.forEach(clearTimeout);
+    timers = [];
+
+    clearInterval(terminalInterval);
+    terminalInterval = null;
+}
+
+function initAudio() {
+    if (!soundEnabled) return;
+
+    if (!audioContext) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) audioContext = new AudioCtx();
+    }
+
+    if (audioContext && audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+}
+
+function tone(freq, duration, type = "sawtooth", volume = .1) {
+    if (!soundEnabled || !audioContext) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        audioContext.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + duration);
+}
+
+function horrorSound() {
+    tone(75, 2, "sawtooth", .18);
+    later(() => tone(48, 2.5, "sawtooth", .2), 300);
+    later(() => tone(110, 1.5, "square", .12), 800);
+}
+
+function scareSound() {
+    tone(65, .9, "sawtooth", .28);
+    tone(900, .35, "square", .12);
+    later(() => tone(45, 1.3, "sawtooth", .25), 100);
+}
+
+function heartbeat() {
+    tone(55, .18, "sine", .22);
+    later(() => tone(48, .18, "sine", .22), 260);
+}
+
+function showMessage(message, sub = "SYSTEM FAILURE") {
+    bigMessage.textContent = message;
+    smallMessage.textContent = sub;
+    bigText.classList.add("show");
+
+    later(() => bigText.classList.remove("show"), 1600);
+}
+
+function shakeScreen(duration = 1200) {
+    document.body.classList.add("shaking");
+
+    later(() => {
+        document.body.classList.remove("shaking");
+    }, duration);
+}
+
+function redFlash() {
+    flash.style.opacity = "1";
+    scareSound();
+
+    later(() => {
+        flash.style.opacity = "0";
+    }, 150);
+}
+
+const lines = [
+    "[ERROR] Unknown response received...",
+    "[WARNING] Emotional firewall damaged.",
+    "[SYSTEM] Recalculating relationship status...",
+    "[ERROR] Response rejected.",
+    "[WARNING] Unexpected human behavior detected.",
+    "[SYSTEM] LOVE.EXE is not responding.",
+    "[CRITICAL] Connection unstable.",
+    "[ERROR] Attempting recovery...",
+    "[SYSTEM] Please remain calm.",
+    "[WARNING] Something is watching.",
+    "[CRITICAL] SYSTEM OVERRIDE.",
+    "[ERROR] Memory corruption detected.",
+    "[SYSTEM] Do not close this window.",
+    "[WARNING] Entity has noticed you.",
+    "[ERROR] Recovery failed."
+];
+
+let lineIndex = 0;
+
+function startTerminal() {
+    terminalInterval = setInterval(() => {
+        const line = lines[lineIndex % lines.length];
+
+        terminal.textContent += "\n" + line;
+        lineIndex++;
+
+        if (terminal.textContent.length > 3500) {
+            terminal.textContent =
+                terminal.textContent.slice(-2200);
+        }
+
+        terminal.scrollTop = terminal.scrollHeight;
+
+    }, 350);
+}
+
+function scareOne() {
+    terminal.style.display = "none";
+    statusText.style.display = "none";
+
+    jumpscare.classList.add("show");
+    redFlash();
+    shakeScreen(1800);
+
+    later(() => {
+        jumpscare.classList.remove("show");
+        terminal.style.display = "block";
+        statusText.style.display = "block";
+    }, 1300);
+}
+
+function scareTwo() {
+    showMessage("I CAN SEE YOU.", "UNKNOWN ENTITY DETECTED");
+    redFlash();
+    shakeScreen(2200);
+    horrorSound();
+}
+
+function scareThree() {
+    jumpscare.classList.add("show");
+    redFlash();
+    shakeScreen(2500);
+
+    later(() => {
+        jumpscare.classList.remove("show");
+    }, 1700);
+}
+
+function startHorror() {
+    if (running) return;
+    running = true;
+
+    clearAll();
+
+    intro.style.display = "none";
+    game.style.display = "none";
+
+    horror.classList.add("active");
+
+    terminal.textContent = "";
+    terminal.style.display = "block";
+    statusText.style.display = "block";
+
+    jumpscare.classList.remove("show");
+    bigText.classList.remove("show");
+    finalScreen.classList.remove("show");
+
+    initAudio();
+
+    // 0 seconds
+    statusText.textContent = "CONNECTION LOST...";
+    document.body.style.background = "black";
+
+    horrorSound();
+
+    // 2 seconds
+    later(() => {
+        terminal.textContent = "INITIALIZING LOVE.EXE...";
+        tone(180, 1, "square", .12);
+    }, 2000);
+
+    // 5 seconds
+    later(() => {
+        statusText.textContent = "UNKNOWN RESPONSE DETECTED";
+        startTerminal();
+        heartbeat();
+    }, 5000);
+
+    // 9 seconds
+    later(() => {
+        showMessage("YOU SAID NO?", "RESPONSE NOT ACCEPTED");
+        scareSound();
+    }, 9000);
+
+    // 13 seconds
+    later(() => {
+        statusText.textContent = "SYSTEM OVERRIDE IN PROGRESS";
+        shakeScreen(1800);
+        horrorSound();
+    }, 13000);
+
+    // 17 seconds
+    later(() => {
+        showMessage("DON'T IGNORE ME.", "ENTITY CONNECTION ESTABLISHED");
+        redFlash();
+    }, 17000);
+
+    // 21 seconds
+    later(() => {
+        scareOne();
+    }, 21000);
+
+    // 25 seconds
+    later(() => {
+        statusText.textContent = "CRITICAL FAILURE";
+        showMessage("RUN.", "JUST KIDDING... OR NOT?");
+        heartbeat();
+    }, 25000);
+
+    // 29 seconds
+    later(() => {
+        scareTwo();
+    }, 29000);
+
+    // 33 seconds
+    later(() => {
+        terminal.textContent +=
+            "\n\n[CRITICAL] CONTROL LOST." +
+            "\n[CRITICAL] SYSTEM FAILURE." +
+            "\n[WARNING] DO NOT PANIC.";
+
+        shakeScreen(2500);
+        horrorSound();
+    }, 33000);
+
+    // 37 seconds
+    later(() => {
+        scareThree();
+    }, 37000);
+
+    // 41 seconds
+    later(() => {
+        showMessage("IT'S TOO LATE.", "FINAL SYSTEM WARNING");
+        redFlash();
+        shakeScreen(1800);
+    }, 41000);
+
+    // 45 seconds
+    later(() => {
+        terminal.style.display = "none";
+        statusText.style.display = "none";
+        jumpscare.classList.remove("show");
+
+        horror.style.background = "black";
+        tone(35, 3, "sine", .25);
+    }, 45000);
+
+    // 49 seconds
+    later(() => {
+        finalScreen.classList.add("show");
+        running = false;
+        clearInterval(terminalInterval);
+        document.body.classList.remove("shaking");
+    }, 49000);
+}
+
+document.getElementById("start").addEventListener("click", () => {
+    initAudio();
+    intro.style.display = "none";
+    game.style.display = "flex";
+});
+
+document.getElementById("no").addEventListener("click", () => {
+    initAudio();
+    startHorror();
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+    initAudio();
+
+    game.innerHTML = `
+        <div style="color:#00ff88;font-size:14px;letter-spacing:5px">
+            LOVE.EXE // ACCEPTED
+        </div>
+
+        <div style="font-family:serif;font-size:clamp(30px,7vw,60px);margin-top:40px">
+            I knew you would say yes. ❤️
+        </div>
+
+        <div style="color:#aaa;margin-top:25px">
+            SYSTEM STATUS: HAPPILY CONNECTED
+        </div>
+    `;
+});
+
+document.getElementById("restart").addEventListener("click", () => {
+    clearAll();
+
+    running = false;
+    lineIndex = 0;
+
+    terminal.textContent = "";
+    terminal.style.display = "block";
+    statusText.style.display = "block";
+
+    horror.classList.remove("active");
+    finalScreen.classList.remove("show");
+
+    document.body.classList.remove("shaking");
+    document.body.style.background = "#030303";
+
+    intro.style.display = "flex";
+    game.style.display = "none";
+
+    horror.style.background = "black";
+});
+
+</script>
+
+</body>
+</html>
