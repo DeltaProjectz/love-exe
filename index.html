@@ -131,7 +131,6 @@ const W=800,H=500;
 const $=id=>document.getElementById(id);
 
 const stages=[
- ["GEOMETRY DASH","Springe über Stacheln. Erreiche das Ziel.","geometry",35],
  ["FLAPPY BIRD","Tippe zum Fliegen. Weiche den Rohren aus.","flappy",35],
  ["ZOMBIE SURVIVAL","Bewege dich und schieße auf Zombies. Überlebe!","zombie",40],
  ["CAR ESCAPE","Wechsle die Spur und weiche Autos aus.","car",35],
@@ -290,15 +289,6 @@ function update(dt){
  if(mode==="laser")updateLaser(dt);
  if(mode==="treasure")updateTreasure(dt);
  if(mode==="slasher")updateSlasher(dt);
-}
-function updateGeometry(dt){
- player.vy+=.65*dt;player.y+=player.vy*dt;
- if(player.y>390){player.y=390;player.vy=0}
- objects.forEach(o=>o.x-=5*dt);
- if(objects.length&&objects[0].x<-50){objects.shift();progress++}
- if(objects.length<8)objects.push({x:850,y:420,w:35,h:50,type:"spike"});
- if(frame>1800)winLevel();
- for(let o of objects)if(player.x+25>o.x&&player.x-20<o.x+o.w&&player.y+30>o.y)lose();
 }
 function updateFlappy(dt){
  player.vy+=.34*dt;player.y+=player.vy*dt;
