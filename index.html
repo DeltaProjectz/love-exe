@@ -3,120 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Somali Temple Run 3D - Extreme</title>
+<title>Somali Temple Run – Nightmare Edition</title>
+
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08121c;color:white;font-family:Arial,sans-serif}
-button{cursor:pointer;touch-action:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b16;color:white;font-family:Arial,sans-serif}
+button{cursor:pointer;touch-action:none;font-weight:bold}
 #game{position:fixed;inset:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;z-index:3;pointer-events:none}
-.box{background:#071725e8;border:1px solid #ffffff35;border-radius:12px;padding:8px 11px;text-align:center;min-width:65px}
-.small{font-size:9px;color:#a8c3d5;letter-spacing:1px}
-.number{font-size:19px;font-weight:900;margin-top:3px}
-#zone{position:absolute;top:83px;left:50%;transform:translateX(-50%);background:#071725dd;border:1px solid #ffffff35;border-radius:20px;padding:8px 14px;font-size:12px;font-weight:bold;white-space:nowrap;z-index:3}
-#controls{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;z-index:4;pointer-events:none}
+
+#loading{
+ position:fixed;inset:0;z-index:100;background:#080b16;
+ display:flex;align-items:center;justify-content:center;text-align:center;padding:25px
+}
+.loader{width:min(380px,100%)}
+.loader h1{font-size:25px}
+.bar{height:9px;background:#263445;border-radius:20px;overflow:hidden;margin:20px 0}
+#barfill{height:100%;width:5%;background:linear-gradient(90deg,#087acb,#19d7dc);transition:width .3s}
+#loadtext{color:#a8c4d6;font-size:13px;line-height:1.6}
+#error{color:#ff7373;font-size:13px;white-space:pre-wrap;margin-top:12px}
+
+#hud{
+ position:absolute;top:10px;left:9px;right:9px;z-index:5;
+ display:flex;justify-content:space-between;gap:5px;pointer-events:none
+}
+.stat{
+ background:#071321e8;border:1px solid #ffffff35;
+ border-radius:11px;padding:8px 10px;text-align:center;min-width:60px
+}
+.stat small{display:block;color:#a8c3d5;font-size:9px;letter-spacing:1px}
+.stat strong{display:block;font-size:18px;margin-top:3px}
+#zone{
+ position:absolute;top:80px;left:50%;transform:translateX(-50%);
+ z-index:5;background:#071321dd;border:1px solid #ffffff40;
+ border-radius:20px;padding:8px 14px;font-size:12px;font-weight:bold;white-space:nowrap
+}
+#powerstatus{
+ position:absolute;top:120px;left:50%;transform:translateX(-50%);
+ z-index:5;font-size:12px;font-weight:bold;text-shadow:0 2px 6px black;
+ white-space:nowrap
+}
+#controls{
+ position:absolute;bottom:15px;left:0;right:0;z-index:6;
+ display:flex;justify-content:space-between;padding:0 12px;pointer-events:none
+}
 .group{display:flex;gap:8px;pointer-events:auto}
-.control{width:58px;height:58px;border-radius:17px;border:1px solid #ffffff55;background:#071725e8;color:white;font-size:24px;font-weight:bold}
-.control:active{background:#087ec3}
-#overlay{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(#06101dcc,#06101df5)}
-.card{width:min(450px,100%);background:#102334;border:1px solid #ffffff30;border-radius:23px;padding:24px;text-align:center;box-shadow:0 20px 70px #0009}
-.logo{font-size:44px}
+.ctrl{
+ width:57px;height:57px;border-radius:16px;
+ background:#071321dd;border:1px solid #ffffff60;
+ color:white;font-size:23px
+}
+.ctrl:active{background:#087acb}
+#overlay{
+ position:absolute;inset:0;z-index:20;background:#050b16ed;
+ display:flex;align-items:center;justify-content:center;padding:18px
+}
+.card{
+ width:min(440px,100%);background:#102334;
+ border:1px solid #ffffff35;border-radius:22px;
+ padding:25px;text-align:center;box-shadow:0 20px 70px #000b
+}
+.logo{font-size:46px}
 h1{font-size:26px;margin:9px 0}
-.desc{color:#b4c7d5;font-size:14px;line-height:1.6;margin:14px 0 20px}
-.mainbtn{display:block;width:100%;padding:15px;margin-top:10px;border:0;border-radius:13px;color:white;font-size:16px;font-weight:bold;background:linear-gradient(90deg,#087acb,#11b6cb)}
-.secondary{background:#253e53}
+.desc{color:#b7cbd8;font-size:14px;line-height:1.6;margin:15px 0 20px}
+.mainbtn{
+ display:block;width:100%;padding:15px;margin-top:10px;
+ border:0;border-radius:13px;color:white;font-size:16px;
+ background:linear-gradient(90deg,#087acb,#13b9d1)
+}
+.secondary{background:#263e53}
 .hidden{display:none!important}
-#loading{position:absolute;inset:0;z-index:20;background:#08121c;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
-#levelup{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);z-index:5;font-size:30px;font-weight:1000;text-shadow:0 3px 15px #000;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
-#levelup.show{opacity:1}
-@media(max-width:400px){.box{padding:7px;min-width:58px}.number{font-size:16px}.control{width:53px;height:53px}h1{font-size:23px}}
+
+#levelmsg{
+ position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
+ z-index:8;font-size:30px;font-weight:1000;text-align:center;
+ text-shadow:0 3px 15px black;pointer-events:none;opacity:0;
+ transition:opacity .2s;white-space:nowrap
+}
+#levelmsg.show{opacity:1}
+
+#scare{
+ position:fixed;inset:0;z-index:50;display:none;
+ align-items:center;justify-content:center;
+ background:radial-gradient(circle,#9b0000 0%,#260000 55%,#000 100%);
+ animation:flash .12s infinite alternate
+}
+#scare.active{display:flex}
+#scareFace{
+ font-size:min(48vw,260px);filter:drop-shadow(0 0 35px red);
+ animation:shake .08s infinite alternate;transform:scale(1.2)
+}
+#scareText{
+ position:absolute;bottom:12%;font-size:24px;font-weight:1000;
+ letter-spacing:5px;color:white;text-shadow:0 0 15px red
+}
+@keyframes flash{from{filter:brightness(.7)}to{filter:brightness(1.4)}}
+@keyframes shake{from{transform:translate(-8px,-5px) rotate(-5deg) scale(1.2)}to{transform:translate(8px,5px) rotate(5deg) scale(1.4)}}
+
+@media(max-width:390px){
+ .stat{padding:7px 6px;min-width:53px}
+ .stat strong{font-size:16px}
+ .ctrl{width:52px;height:52px}
+ h1{font-size:23px}
+}
 </style>
 </head>
+
 <body>
 
 <div id="game"></div>
 
+<div id="loading">
+ <div class="loader">
+  <h1>🇸🇴 NIGHTMARE TEMPLE RUN</h1>
+  <div class="bar"><div id="barfill"></div></div>
+  <div id="loadtext">3D-Spiel wird vorbereitet ...</div>
+  <div id="error"></div>
+ </div>
+</div>
+
 <div id="hud">
- <div class="box"><div class="small">DISTANZ</div><div class="number" id="score">0 m</div></div>
- <div class="box"><div class="small">LEVEL</div><div class="number" id="level">1</div></div>
- <div class="box"><div class="small">MÜNZEN</div><div class="number" id="coins">0</div></div>
- <div class="box"><div class="small">REKORD</div><div class="number" id="record">0 m</div></div>
+ <div class="stat"><small>METER</small><strong id="score">0</strong></div>
+ <div class="stat"><small>LEVEL</small><strong id="level">1</strong></div>
+ <div class="stat"><small>MÜNZEN</small><strong id="coins">0</strong></div>
+ <div class="stat"><small>REKORD</small><strong id="record">0</strong></div>
 </div>
 
 <div id="zone">🇸🇴 SOMALI DESERT</div>
-<div id="levelup">LEVEL UP!</div>
+<div id="powerstatus"></div>
+<div id="levelmsg">LEVEL UP!</div>
 
 <div id="controls">
  <div class="group">
-  <button class="control" id="left">◀</button>
-  <button class="control" id="right">▶</button>
+  <button class="ctrl" id="left">◀</button>
+  <button class="ctrl" id="right">▶</button>
  </div>
  <div class="group">
-  <button class="control" id="slide">▼</button>
-  <button class="control" id="jump">▲</button>
+  <button class="ctrl" id="slide">▼</button>
+  <button class="ctrl" id="jump">▲</button>
  </div>
 </div>
 
 <div id="overlay">
  <div class="card">
-  <div class="logo">🏃🇸🇴</div>
-  <h1 id="title">SOMALI TEMPLE RUN</h1>
+  <div class="logo">🏃🇸🇴👻</div>
+  <h1 id="title">NIGHTMARE TEMPLE RUN</h1>
   <div class="desc" id="description">
-   EXTREME MODE<br>
-   Laufe durch eine endlose 3D-Welt. Jedes Level wird schneller und schwieriger!
-   Überlebe so lange wie möglich.
+   Überlebe die endlose Somali-Welt!<br>
+   Sammle Münzen, benutze Power-ups und pass auf den Schattenwächter auf.
+   Mit jedem Level wird es schneller und gefährlicher.
   </div>
   <button class="mainbtn" id="play">SPIEL STARTEN</button>
   <button class="mainbtn secondary" id="help">STEUERUNG</button>
  </div>
 </div>
 
-<div id="loading">3D EXTREME STUDIO LÄDT ...</div>
+<div id="scare">
+ <div id="scareFace">👹</div>
+ <div id="scareText">DU BIST NICHT ALLEIN!</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+</script>
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
 const $=id=>document.getElementById(id);
 
+let THREE;
 let scene,camera,renderer,clock;
 let player,model;
 let running=false;
-let lane=0;
-let distance=0;
-let coins=0;
-let speed=24;
-let level=1;
-let jumpVelocity=0;
-let jumping=false;
-let sliding=0;
-let spawnTimer=0;
-let record=Number(localStorage.getItem('somaliExtremeRecord')||0);
-let obstacles=[];
-let coinObjects=[];
-let scenery=[];
-let marks=[];
-let zoneNumber=-1;
-let swipe=null;
-let levelMessageTimer=0;
-let lastPattern=-1;
+let lane=0,distance=0,coins=0,level=1,speed=23;
+let jumpVelocity=0,jumping=false,sliding=0;
+let spawnTimer=0,record=Number(localStorage.getItem('somaliNightmareRecord')||0);
+let obstacles=[],coinObjects=[],powerObjects=[],scenery=[],marks=[];
+let zoneNumber=-1,swipe=null;
+let levelTimer=0,scareTimer=0,scareCooldown=0;
+let shield=0,magnet=0,turbo=0;
+let audioContext=null;
+let animationStarted=false;
 
 const LANE=2.6;
 const PLAYER_Z=4;
 
 const zones=[
- {name:'🇸🇴 SOMALI DESERT',sky:0xc9a16d,fog:0xc9a16d},
- {name:'🌊 SOMALI COAST',sky:0x66b8cf,fog:0x4c9aab},
- {name:'🏛️ ANCIENT CITY',sky:0xa99a83,fog:0x95816d},
- {name:'🌋 NIGHT VALLEY',sky:0x40354f,fog:0x40354f},
- {name:'✨ GOLDEN TEMPLE',sky:0xd9bd76,fog:0xb99b56}
+ {name:'🇸🇴 SOMALI DESERT',sky:0xc9a16d,fog:0xc9a16d,ground:0xb78a52},
+ {name:'🌊 SOMALI COAST',sky:0x66b8cf,fog:0x4c9aab,ground:0xb4a77b},
+ {name:'🏛️ ANCIENT CITY',sky:0xa99a83,fog:0x95816d,ground:0x8e795d},
+ {name:'🌋 NIGHTMARE VALLEY',sky:0x30243e,fog:0x30243e,ground:0x423b46},
+ {name:'💀 SHADOW TEMPLE',sky:0x171323,fog:0x171323,ground:0x332a3c},
+ {name:'✨ GOLDEN TEMPLE',sky:0xd9bd76,fog:0xb99b56,ground:0xa58a4d}
 ];
 
-const material=(color,metalness=0,roughness=.8)=>
+const mat=(color,metalness=0,roughness=.8)=>
  new THREE.MeshStandardMaterial({color,metalness,roughness});
 
-function addBox(parent,x,y,z,w,h,d,mat){
- const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+function loading(percent,text){
+ $('barfill').style.width=percent+'%';
+ $('loadtext').textContent=text;
+}
+
+function sound(freq=100,duration=.18,type='sawtooth',volume=.08){
+ try{
+  if(!audioContext)audioContext=new AudioContext();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(25,freq*.45),audioContext.currentTime+duration);
+  gain.gain.setValueAtTime(volume,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+function addBox(parent,x,y,z,w,h,d,material){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
  mesh.position.set(x,y,z);
  mesh.castShadow=true;
  mesh.receiveShadow=true;
@@ -159,26 +264,28 @@ function init(){
  createMarks();
  setupControls();
 
+ $('record').textContent=record;
+ loading(100,'Fertig! Viel Glück ...');
+ setTimeout(()=>$('loading').classList.add('hidden'),350);
  window.addEventListener('resize',resize);
- $('loading').classList.add('hidden');
+
  requestAnimationFrame(loop);
 }
 
 function createGround(){
  const ground=new THREE.Mesh(
-  new THREE.PlaneGeometry(250,250),
-  material(0xb78a52)
+  new THREE.PlaneGeometry(250,250),mat(0xb78a52)
  );
  ground.rotation.x=-Math.PI/2;
  ground.position.set(0,-.15,-50);
  scene.add(ground);
 
- addBox(scene,0,-.02,-65,9,.18,180,material(0x343b43));
- addBox(scene,-4.65,.02,-65,.2,.2,180,material(0xe4c17e));
- addBox(scene,4.65,.02,-65,.2,.2,180,material(0xe4c17e));
+ addBox(scene,0,-.02,-65,9,.18,180,mat(0x343b43));
+ addBox(scene,-4.65,.02,-65,.2,.2,180,mat(0xe4c17e));
+ addBox(scene,4.65,.02,-65,.2,.2,180,mat(0xe4c17e));
 
  for(const x of [-1.3,1.3]){
-  addBox(scene,x,.08,-65,.045,.025,180,material(0xc5c5c5));
+  addBox(scene,x,.08,-65,.045,.025,180,mat(0xc5c5c5));
  }
 }
 
@@ -190,20 +297,18 @@ function createPlayer(){
  model=new THREE.Group();
  player.add(model);
 
- const blue=material(0x087ac1);
- const dark=material(0x064c82);
- const skin=material(0x98603e);
- const black=material(0x17202b);
+ const blue=mat(0x087ac1);
+ const dark=mat(0x064c82);
+ const skin=mat(0x98603e);
+ const black=mat(0x17202b);
 
  addBox(model,0,1.05,0,.7,.9,.4,blue);
 
  const head=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),skin);
- head.position.y=1.82;
- model.add(head);
+ head.position.y=1.82;model.add(head);
 
  const hair=new THREE.Mesh(new THREE.SphereGeometry(.28,18,14),black);
- hair.position.y=1.98;
- model.add(hair);
+ hair.position.y=1.98;model.add(hair);
 
  addBox(model,-.45,1.1,0,.18,.7,.2,skin);
  addBox(model,.45,1.1,0,.18,.7,.2,skin);
@@ -216,8 +321,7 @@ function createPlayer(){
   new THREE.CircleGeometry(.11,5),
   new THREE.MeshBasicMaterial({color:0xffffff})
  );
- star.position.set(0,1.15,-.205);
- model.add(star);
+ star.position.set(0,1.15,-.205);model.add(star);
 }
 
 function createTree(x,z){
@@ -225,69 +329,46 @@ function createTree(x,z){
  group.position.set(x,0,z);
 
  const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.15,.23,2.5,8),
-  material(0x714528)
+  new THREE.CylinderGeometry(.15,.23,2.5,8),mat(0x714528)
  );
- trunk.position.y=1.25;
- group.add(trunk);
+ trunk.position.y=1.25;group.add(trunk);
 
  for(let i=0;i<5;i++){
   const leaf=new THREE.Mesh(
-   new THREE.ConeGeometry(.7,2.2,7),
-   material(0x247044)
+   new THREE.ConeGeometry(.7,2.2,7),mat(0x247044)
   );
   leaf.position.set(Math.sin(i*1.25)*.4,2.5,Math.cos(i*1.25)*.4);
   leaf.rotation.z=(i-2)*.15;
   group.add(leaf);
  }
-
- scene.add(group);
- return group;
+ scene.add(group);return group;
 }
 
 function createBuilding(x,z){
- const group=new THREE.Group();
- group.position.set(x,0,z);
- addBox(group,0,1.2,0,3.2,2.4,2.5,material(0xc7a77e));
-
- const roof=new THREE.Mesh(
-  new THREE.ConeGeometry(2.4,1.3,4),
-  material(0x815b3c)
- );
- roof.position.y=3;
- roof.rotation.y=Math.PI/4;
- group.add(roof);
- scene.add(group);
- return group;
+ const group=new THREE.Group();group.position.set(x,0,z);
+ addBox(group,0,1.2,0,3.2,2.4,2.5,mat(0xc7a77e));
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(2.4,1.3,4),mat(0x815b3c));
+ roof.position.y=3;roof.rotation.y=Math.PI/4;group.add(roof);
+ scene.add(group);return group;
 }
 
 function createFlag(x,z){
- const group=new THREE.Group();
- group.position.set(x,0,z);
-
- const pole=new THREE.Mesh(
-  new THREE.CylinderGeometry(.04,.04,3.2,8),
-  material(0xeeeeee)
- );
- pole.position.y=1.6;
- group.add(pole);
+ const group=new THREE.Group();group.position.set(x,0,z);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.2,8),mat(0xeeeeee));
+ pole.position.y=1.6;group.add(pole);
 
  const flag=new THREE.Mesh(
   new THREE.PlaneGeometry(1.4,.85),
   new THREE.MeshStandardMaterial({color:0x168bd0,side:THREE.DoubleSide})
  );
- flag.position.set(0,2.6,0);
- group.add(flag);
+ flag.position.set(0,2.6,0);group.add(flag);
 
  const star=new THREE.Mesh(
   new THREE.CircleGeometry(.17,5),
   new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
  );
- star.position.set(0,2.6,.02);
- group.add(star);
-
- scene.add(group);
- return group;
+ star.position.set(0,2.6,.02);group.add(star);
+ scene.add(group);return group;
 }
 
 function createScenery(){
@@ -307,8 +388,9 @@ function createMarks(){
  marks=[];
  for(let i=0;i<36;i++){
   for(const x of [-1.3,1.3]){
-   marks.push(addBox(scene,x,.09,-i*5,.05,.03,2,material(0xc4c4c4)));
+   marks.push(addBox(scene,x,.09,-i*5,.05,.03,2,mat(0xc4c4c4)));
   }
+ }
 }
 
 function createObstacle(type,l,z){
@@ -316,71 +398,79 @@ function createObstacle(type,l,z){
  group.position.set(l*LANE,0,z);
 
  if(type==='jump'){
-  addBox(group,0,.48,0,1.25,.95,.9,material(0x9b5525));
-  addBox(group,0,.98,0,1.32,.12,.95,material(0xc18442));
+  addBox(group,0,.48,0,1.25,.95,.9,mat(0x9b5525));
+  addBox(group,0,.98,0,1.32,.12,.95,mat(0xc18442));
  }else if(type==='slide'){
-  const metal=material(0x59616d,.4,.3);
+  const metal=mat(0x59616d,.4,.3);
   addBox(group,0,1.6,0,1.7,.2,.25,metal);
   addBox(group,-.75,.8,0,.18,1.6,.2,metal);
   addBox(group,.75,.8,0,.18,1.6,.2,metal);
  }else{
-  const rock=new THREE.Mesh(
-   new THREE.DodecahedronGeometry(.75,1),
-   material(0x68636a)
-  );
-  rock.position.y=.7;
-  rock.scale.set(1.1,.9,.8);
-  group.add(rock);
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.75,1),mat(0x68636a));
+  rock.position.y=.7;rock.scale.set(1.1,.9,.8);group.add(rock);
  }
 
  scene.add(group);
- obstacles.push({group,type,lane:l,passed:false});
+ obstacles.push({group,type,passed:false});
 }
 
 function createCoin(l,z,y=1.25){
  const coin=new THREE.Mesh(
   new THREE.TorusGeometry(.3,.09,10,20),
-  new THREE.MeshStandardMaterial({
-   color:0xffd12f,metalness:.8,roughness:.2,emissive:0x754000
-  })
+  new THREE.MeshStandardMaterial({color:0xffd12f,metalness:.8,roughness:.2,emissive:0x754000})
  );
  coin.position.set(l*LANE,y,z);
  coin.rotation.x=Math.PI/2;
- scene.add(coin);
- coinObjects.push(coin);
+ scene.add(coin);coinObjects.push(coin);
 }
 
-function shuffle(a){
- return a.sort(()=>Math.random()-.5);
+function createPower(l,z,type){
+ const colors={shield:0x35d7ff,magnet:0xe050ff,turbo:0xff8a19};
+ const icon={shield:'S',magnet:'M',turbo:'T'};
+ const group=new THREE.Group();
+ const orb=new THREE.Mesh(
+  new THREE.IcosahedronGeometry(.48,1),
+  new THREE.MeshStandardMaterial({
+   color:colors[type],emissive:colors[type],emissiveIntensity:.7,
+   metalness:.5,roughness:.25
+  })
+ );
+ group.add(orb);
+ const ring=new THREE.Mesh(
+  new THREE.TorusGeometry(.62,.06,8,20),
+  mat(0xffffff,.5,.3)
+ );
+ group.add(ring);
+ group.position.set(l*LANE,1.35,z);
+ scene.add(group);
+ powerObjects.push({group,type,icon});
 }
 
 function spawnRow(){
  const lanes=[-1,0,1];
- const count=level<2?1:
-             level<4?(Math.random()<.55?2:1):
-             level<8?(Math.random()<.75?2:1):2;
+ const count=level<2?1:level<4?(Math.random()<.5?2:1):2;
+ const shuffled=lanes.sort(()=>Math.random()-.5);
+ const blocked=shuffled.slice(0,count);
+ const safe=lanes.find(l=>!blocked.includes(l));
 
- const chosen=shuffle([...lanes]).slice(0,count);
- const safe=lanes.find(l=>!chosen.includes(l));
-
- for(let i=0;i<chosen.length;i++){
-  const l=chosen[i];
+ blocked.forEach((l,i)=>{
   const r=Math.random();
-  let type=r<.36?'jump':r<.69?'slide':'rock';
-  createObstacle(type,l,-85+i*2.5);
+  createObstacle(r<.36?'jump':r<.7?'slide':'rock',l,-85+i*2);
+ });
+
+ if(level>=4&&Math.random()<Math.min(.65,.15+level*.025)){
+  const extra=blocked[0];
+  const r=Math.random();
+  createObstacle(r<.5?'jump':'slide',extra,-108);
  }
 
- // Ab Level 3 erscheinen zusätzliche Hindernisse in einer zweiten Welle.
- if(level>=3 && Math.random()<Math.min(.75,.2+level*.045)){
-  const next=lanes.filter(l=>l!==safe);
-  const extra=next[Math.floor(Math.random()*next.length)];
-  const r=Math.random();
-  createObstacle(r<.5?'jump':r<.8?'slide':'rock',extra,-104);
- }
-
- // Münzen auf einer freien Bahn.
- if(Math.random()<.8){
+ if(Math.random()<.85){
   for(let i=0;i<5;i++)createCoin(safe,-76-i*2);
+ }
+
+ if(level>=2&&Math.random()<.24){
+  const power=['shield','magnet','turbo'][Math.floor(Math.random()*3)];
+  createPower(safe,-94,power);
  }
 }
 
@@ -388,28 +478,23 @@ function changeZone(){
  const index=Math.floor(distance/600);
  if(index===zoneNumber)return;
  zoneNumber=index;
- const zone=zones[index%zones.length];
- $('zone').textContent=zone.name;
- scene.background.setHex(zone.sky);
- scene.fog.color.setHex(zone.fog);
+ const z=zones[index%zones.length];
+ $('zone').textContent=z.name;
+ scene.background.setHex(z.sky);
+ scene.fog.color.setHex(z.fog);
 }
 
-function showLevelUp(){
- const el=$('levelup');
- el.textContent='🔥 LEVEL '+level+' 🔥';
- el.classList.add('show');
- levelMessageTimer=1.5;
-}
-
-function updateLevel(){
- const newLevel=Math.floor(distance/300)+1;
- if(newLevel!==level){
-  level=newLevel;
+function levelUp(){
+ const next=Math.floor(distance/300)+1;
+ if(next!==level){
+  level=next;
   $('level').textContent=level;
-  showLevelUp();
+  $('levelmsg').textContent='🔥 LEVEL '+level+' 🔥';
+  $('levelmsg').classList.add('show');
+  levelTimer=1.5;
+  sound(440,.25,'square',.07);
  }
- // Geschwindigkeit steigt mit jedem Level.
- speed=Math.min(55,24+(level-1)*2.1);
+ speed=Math.min(58,23+(level-1)*2.1);
 }
 
 function moveLeft(){if(running&&lane>-1)lane--}
@@ -417,13 +502,12 @@ function moveRight(){if(running&&lane<1)lane++}
 
 function jump(){
  if(!running||jumping||sliding>0)return;
- jumping=true;
- jumpVelocity=11.5;
+ jumping=true;jumpVelocity=11.5;
 }
 
 function slide(){
  if(!running||jumping||sliding>0)return;
- sliding=.72;
+ sliding=.75;
 }
 
 function setupControls(){
@@ -437,14 +521,10 @@ function setupControls(){
  });
  renderer.domElement.addEventListener('pointerup',e=>{
   if(!swipe)return;
-  const dx=e.clientX-swipe.x;
-  const dy=e.clientY-swipe.y;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
   if(Math.max(Math.abs(dx),Math.abs(dy))>25){
-   if(Math.abs(dx)>Math.abs(dy)){
-    dx<0?moveLeft():moveRight();
-   }else{
-    dy<0?jump():slide();
-   }
+   if(Math.abs(dx)>Math.abs(dy))dx<0?moveLeft():moveRight();
+   else dy<0?jump():slide();
   }
   swipe=null;
  });
@@ -460,6 +540,27 @@ function setupControls(){
  });
 }
 
+function collectPower(type){
+ if(type==='shield')shield=12;
+ if(type==='magnet')magnet=12;
+ if(type==='turbo')turbo=6;
+ sound(650,.2,'sine',.06);
+}
+
+function updatePowerups(dt){
+ shield=Math.max(0,shield-dt);
+ magnet=Math.max(0,magnet-dt);
+ turbo=Math.max(0,turbo-dt);
+
+ const active=[];
+ if(shield>0)active.push('🛡️ Schild '+Math.ceil(shield)+'s');
+ if(magnet>0)active.push('🧲 Magnet '+Math.ceil(magnet)+'s');
+ if(turbo>0)active.push('⚡ Turbo '+Math.ceil(turbo)+'s');
+ $('powerstatus').textContent=active.join(' · ');
+
+ if(turbo>0)speed=Math.min(62,speed+9);
+}
+
 function updatePlayer(dt){
  player.position.x=THREE.MathUtils.damp(player.position.x,lane*LANE,15,dt);
 
@@ -467,52 +568,52 @@ function updatePlayer(dt){
   jumpVelocity-=27*dt;
   player.position.y+=jumpVelocity*dt;
   if(player.position.y<=0){
-   player.position.y=0;
-   jumpVelocity=0;
-   jumping=false;
+   player.position.y=0;jumpVelocity=0;jumping=false;
   }
  }
 
  if(sliding>0){
-  sliding-=dt;
-  model.scale.y=.48;
-  model.position.y=-.42;
+  sliding-=dt;model.scale.y=.48;model.position.y=-.42;
  }else{
-  model.scale.y=1;
-  model.position.y=0;
+  model.scale.y=1;model.position.y=0;
  }
 
- if(!jumping&&sliding<=0){
-  model.rotation.z=Math.sin(distance*.9)*.035;
- }else{
-  model.rotation.z=0;
- }
+ if(!jumping&&sliding<=0)model.rotation.z=Math.sin(distance*.9)*.035;
+ else model.rotation.z=0;
 
  camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.25,4,dt);
  camera.lookAt(player.position.x*.18,1.25,-8);
 }
 
+function triggerScare(){
+ if(scareCooldown>0||!running)return;
+ scareCooldown=30+Math.random()*20;
+ $('scareFace').textContent=Math.random()<.5?'👹':'💀';
+ $('scareText').textContent=Math.random()<.5?'DU BIST NICHT ALLEIN!':'ER HAT DICH GEFUNDEN!';
+ $('scare').classList.add('active');
+ sound(95,.65,'sawtooth',.16);
+ setTimeout(()=>$('scare').classList.remove('active'),850);
+}
+
 function updateWorld(dt){
  distance+=speed*dt;
- updateLevel();
+ levelUp();
+ updatePowerups(dt);
 
- if(levelMessageTimer>0){
-  levelMessageTimer-=dt;
-  if(levelMessageTimer<=0)$('levelup').classList.remove('show');
+ if(levelTimer>0){
+  levelTimer-=dt;
+  if(levelTimer<=0)$('levelmsg').classList.remove('show');
  }
 
- // Hindernisse kommen mit höherem Level schneller.
  spawnTimer-=dt;
  if(spawnTimer<=0){
   spawnRow();
-  const interval=Math.max(.43,1.12-(level-1)*.045);
-  spawnTimer=interval;
+  spawnTimer=Math.max(.42,1.08-(level-1)*.045);
  }
 
  for(let i=obstacles.length-1;i>=0;i--){
   const o=obstacles[i];
   o.group.position.z+=speed*dt;
-
   const close=Math.abs(o.group.position.z-PLAYER_Z)<1.15;
   const sameLane=Math.abs(player.position.x-o.group.position.x)<.95;
 
@@ -520,15 +621,16 @@ function updateWorld(dt){
    const safe=(o.type==='jump'&&player.position.y>.9)||
               (o.type==='slide'&&sliding>.05);
    if(!safe){
-    endGame();
-    return;
-   }
-   o.passed=true;
+    if(shield>0){
+     shield=0;o.passed=true;sound(300,.2,'square',.06);
+    }else{
+     endGame();return;
+    }
+   }else o.passed=true;
   }
 
   if(o.group.position.z>13){
-   scene.remove(o.group);
-   obstacles.splice(i,1);
+   scene.remove(o.group);obstacles.splice(i,1);
   }
  }
 
@@ -537,19 +639,37 @@ function updateWorld(dt){
   c.position.z+=speed*dt;
   c.rotation.z+=dt*3.5;
 
+  if(magnet>0&&Math.abs(c.position.z-PLAYER_Z)<13){
+   c.position.x=THREE.MathUtils.damp(c.position.x,player.position.x,5,dt);
+   c.position.y=THREE.MathUtils.damp(c.position.y,player.position.y+1.1,5,dt);
+  }
+
   if(Math.abs(c.position.z-PLAYER_Z)<1.1&&
-     Math.abs(c.position.x-player.position.x)<.95&&
+     Math.abs(c.position.x-player.position.x)<1.1&&
      Math.abs(c.position.y-(player.position.y+1.1))<1.6){
-   coins++;
-   $('coins').textContent=coins;
-   scene.remove(c);
-   coinObjects.splice(i,1);
-   continue;
+   coins++;$('coins').textContent=coins;
+   scene.remove(c);coinObjects.splice(i,1);
+   sound(850,.07,'sine',.035);continue;
   }
 
   if(c.position.z>13){
-   scene.remove(c);
-   coinObjects.splice(i,1);
+   scene.remove(c);coinObjects.splice(i,1);
+  }
+ }
+
+ for(let i=powerObjects.length-1;i>=0;i--){
+  const p=powerObjects[i];
+  p.group.position.z+=speed*dt;
+  p.group.rotation.y+=dt*2;
+
+  if(Math.abs(p.group.position.z-PLAYER_Z)<1.3&&
+     Math.abs(p.group.position.x-player.position.x)<1.1){
+   collectPower(p.type);
+   scene.remove(p.group);powerObjects.splice(i,1);continue;
+  }
+
+  if(p.group.position.z>13){
+   scene.remove(p.group);powerObjects.splice(i,1);
   }
  }
 
@@ -565,61 +685,57 @@ function updateWorld(dt){
 
  changeZone();
 
- $('score').textContent=Math.floor(distance)+' m';
- $('record').textContent=Math.max(record,Math.floor(distance))+' m';
+ scareCooldown=Math.max(0,scareCooldown-dt);
+ if(level>=3&&Math.random()<dt*.018)triggerScare();
+
+ $('score').textContent=Math.floor(distance);
+ $('record').textContent=Math.max(record,Math.floor(distance));
 }
 
 function endGame(){
  if(!running)return;
  running=false;
+ $('scare').classList.remove('active');
 
  const meters=Math.floor(distance);
- const newRecord=meters>record;
-
- if(newRecord){
+ if(meters>record){
   record=meters;
-  localStorage.setItem('somaliExtremeRecord',String(record));
+  localStorage.setItem('somaliNightmareRecord',String(record));
  }
 
- $('record').textContent=record+' m';
- $('title').textContent=newRecord?'🏆 NEUER REKORD!':'GAME OVER';
+ $('record').textContent=record;
+ $('title').textContent=meters>=record?'🏆 GAME OVER':'GAME OVER';
  $('description').innerHTML=
-  'Du hast <b>'+meters+' Meter</b> geschafft!<br>'+
-  'Level: <b>'+level+'</b><br>'+
-  'Münzen: <b>'+coins+'</b><br>'+
+  'Du bist <b>'+meters+' Meter</b> gelaufen!<br>'+
+  'Erreichtes Level: <b>'+level+'</b><br>'+
+  'Gesammelte Münzen: <b>'+coins+'</b><br>'+
   'Rekord: <b>'+record+' m</b>';
 
  $('play').textContent='NOCHMAL SPIELEN';
+ $('help').classList.add('hidden');
  $('overlay').classList.remove('hidden');
+ sound(75,.5,'sawtooth',.1);
 }
 
 function resetGame(){
  for(const o of obstacles)scene.remove(o.group);
  for(const c of coinObjects)scene.remove(c);
- obstacles=[];
- coinObjects=[];
+ for(const p of powerObjects)scene.remove(p.group);
 
- distance=0;
- coins=0;
- speed=24;
- level=1;
- lane=0;
+ obstacles=[];coinObjects=[];powerObjects=[];
+ distance=0;coins=0;level=1;speed=23;lane=0;
  player.position.set(0,0,PLAYER_Z);
- model.scale.set(1,1,1);
- model.position.y=0;
- model.rotation.set(0,0,0);
- jumping=false;
- jumpVelocity=0;
- sliding=0;
- spawnTimer=.7;
- zoneNumber=-1;
- levelMessageTimer=0;
+ model.scale.set(1,1,1);model.position.y=0;model.rotation.set(0,0,0);
+ jumping=false;jumpVelocity=0;sliding=0;
+ spawnTimer=.7;zoneNumber=-1;
+ shield=0;magnet=0;turbo=0;scareCooldown=0;levelTimer=0;
 
- $('score').textContent='0 m';
+ $('score').textContent='0';
  $('coins').textContent='0';
  $('level').textContent='1';
- $('record').textContent=record+' m';
- $('levelup').classList.remove('show');
+ $('record').textContent=record;
+ $('powerstatus').textContent='';
+ $('levelmsg').classList.remove('show');
  changeZone();
 }
 
@@ -627,6 +743,7 @@ function startGame(){
  resetGame();
  running=true;
  $('overlay').classList.add('hidden');
+ sound(440,.12,'sine',.04);
  clock.getDelta();
 }
 
@@ -641,56 +758,60 @@ function resize(){
 function loop(){
  requestAnimationFrame(loop);
  const dt=Math.min(clock.getDelta(),.04);
-
  if(running){
   updatePlayer(dt);
   if(running)updateWorld(dt);
  }
-
  renderer.render(scene,camera);
 }
 
 function showHelp(){
  $('title').textContent='STEUERUNG';
  $('description').innerHTML=
-  '<b>LINKS / RECHTS</b><br>Wechsle die Laufbahn.<br><br>'+
-  '<b>HOCH</b><br>Springe über Hindernisse.<br><br>'+
-  '<b>RUNTER</b><br>Rutsche unter Barrieren.<br><br>'+
+  '<b>◀ / ▶</b><br>Links und rechts ausweichen.<br><br>'+
+  '<b>▲</b><br>Springen.<br><br>'+
+  '<b>▼</b><br>Rutschen.<br><br>'+
   '<b>HANDY</b><br>Wische in die gewünschte Richtung.<br><br>'+
-  '<b>PC</b><br>Benutze WASD oder Pfeiltasten.';
+  '<b>PC</b><br>WASD oder Pfeiltasten.<br><br>'+
+  '<b>POWER-UPS</b><br>🛡️ Schild · 🧲 Münzmagnet · ⚡ Turbo';
  $('play').textContent='ZURÜCK';
  $('help').classList.add('hidden');
  $('overlay').classList.remove('hidden');
 }
 
 function showMenu(){
- $('title').textContent='SOMALI TEMPLE RUN';
+ $('title').textContent='NIGHTMARE TEMPLE RUN';
  $('description').innerHTML=
-  'EXTREME MODE<br>Laufe durch eine endlose 3D-Welt. Jedes Level wird schneller und schwieriger! Überlebe so lange wie möglich.';
+  'Überlebe die endlose Somali-Welt!<br>Sammle Münzen, benutze Power-ups und pass auf den Schattenwächter auf. Mit jedem Level wird es schneller und gefährlicher.';
  $('play').textContent='SPIEL STARTEN';
  $('help').classList.remove('hidden');
  $('overlay').classList.remove('hidden');
 }
 
 $('play').addEventListener('click',()=>{
- if($('title').textContent==='STEUERUNG'){
-  showMenu();
- }else{
-  startGame();
- }
+ if($('title').textContent==='STEUERUNG')showMenu();
+ else startGame();
 });
-
 $('help').addEventListener('click',showHelp);
 
 try{
+ loading(10,'3D-Engine wird geladen ...');
+
+ const THREE_MODULE=await import(
+  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'
+ );
+ THREE=THREE_MODULE;
+
+ loading(35,'3D-Welt wird erstellt ...');
  init();
- $('record').textContent=record+' m';
+
+ loading(100,'Fertig!');
 }catch(error){
  console.error(error);
- $('loading').innerHTML=
-  '<div><h2>Fehler beim Laden</h2>'+
-  '<p>Bitte Internetverbindung prüfen.</p>'+
-  '<p style="font-size:12px;color:#aaa">'+error.message+'</p></div>';
+ $('loadtext').textContent='Das Spiel konnte nicht gestartet werden.';
+ $('error').textContent=
+  'Fehler: '+(error.message||String(error))+
+  '\n\nPrüfe deine Internetverbindung. Lade die Seite danach neu.';
 }
 </script>
 </body>
