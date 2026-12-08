@@ -2,993 +2,788 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ROMANCE.EXE — PSYCHO.EXE</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PSYCHO.EXE — THE LAST ROOM</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Share+Tech+Mono&display=swap');
-
-:root{
- --red:#ff1744;
- --pink:#ff4e91;
- --dark:#050307;
- --white:#f8e9ef;
-}
-
 *{box-sizing:border-box}
-
-html,body{
- margin:0;
- width:100%;
- min-height:100%;
- background:#050307;
- color:white;
- font-family:'Orbitron',sans-serif;
- overflow-x:hidden;
-}
-
-body{
- min-height:100vh;
-}
-
-button{
- font-family:inherit;
- cursor:pointer;
-}
-
-#romance{
- position:fixed;
- inset:0;
- z-index:10;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 40%,#55152e 0%,#210b19 42%,#08050b 100%);
- transition:opacity 1s,filter 1s;
-}
-
-#romance.hide{
- opacity:0;
- filter:blur(20px);
- pointer-events:none;
-}
-
-.romance-glow{
- position:absolute;
- width:500px;
- height:500px;
- border-radius:50%;
- background:#ff276b;
- filter:blur(150px);
- opacity:.18;
- animation:glow 5s infinite alternate;
-}
-
-@keyframes glow{
- from{transform:scale(.8);opacity:.12}
- to{transform:scale(1.2);opacity:.3}
-}
-
-.romance-card{
- position:relative;
- z-index:2;
- width:min(500px,90%);
- text-align:center;
- padding:35px 25px;
- border:1px solid #ff8aaa55;
- background:#190b16aa;
- backdrop-filter:blur(18px);
- box-shadow:0 0 60px #ff17552a;
- border-radius:8px;
-}
-
-.romance-top{
- color:#ff9ab9;
- font-size:10px;
- letter-spacing:5px;
-}
-
-.romance-title{
- font-family:'Cormorant Garamond',serif;
- font-style:italic;
- font-size:clamp(42px,10vw,75px);
- font-weight:400;
- color:#ffe5ed;
- margin:24px 0 10px;
- text-shadow:0 0 25px #ff458b;
-}
-
-.romance-sub{
- color:#f6b9cb;
- font-family:'Cormorant Garamond',serif;
- font-style:italic;
- font-size:23px;
- margin-bottom:28px;
-}
-
-.heart{
- font-size:48px;
- display:inline-block;
- animation:heartbeat 1.3s infinite;
- filter:drop-shadow(0 0 18px #ff286a);
-}
-
-@keyframes heartbeat{
- 0%,100%{transform:scale(1)}
- 15%{transform:scale(1.2)}
- 30%{transform:scale(1)}
- 45%{transform:scale(1.12)}
-}
-
-.romance-message{
- font-family:'Cormorant Garamond',serif;
- font-size:20px;
- line-height:1.6;
- color:#ffd8e4;
- margin:20px auto 28px;
- max-width:350px;
-}
-
-.enter{
- border:1px solid #ff8eae;
- color:white;
- background:linear-gradient(90deg,#8e1648,#e52c70);
- padding:15px 30px;
- letter-spacing:3px;
- font-size:12px;
- box-shadow:0 0 25px #ff286a55;
- transition:.3s;
-}
-
-.enter:hover{
- transform:scale(1.05);
- box-shadow:0 0 40px #ff286a;
-}
-
-.romance-footer{
- color:#a66a80;
- font-size:9px;
- letter-spacing:3px;
- margin-top:28px;
-}
-
-#hearts{
- position:absolute;
- inset:0;
- pointer-events:none;
- overflow:hidden;
-}
-
-.floating-heart{
- position:absolute;
- bottom:-40px;
- color:#ff6d9e;
- opacity:0;
- animation:floatUp linear forwards;
-}
-
-@keyframes floatUp{
- 0%{transform:translateY(0) rotate(0);opacity:0}
- 15%{opacity:.8}
- 100%{transform:translateY(-110vh) rotate(50deg);opacity:0}
-}
-
-/* TRANSITION */
-
-#transition{
- position:fixed;
- inset:0;
- z-index:30;
- display:none;
- background:#000;
- align-items:center;
- justify-content:center;
- text-align:center;
-}
-
-#transition.active{
- display:flex;
- animation:flash .12s infinite;
-}
-
-.transition-text{
- font-family:'Share Tech Mono',monospace;
- color:#ff1744;
- font-size:clamp(18px,5vw,30px);
- text-shadow:0 0 20px red;
-}
-
-@keyframes flash{
- 0%,100%{background:#000}
- 50%{background:#190006}
-}
-
-/* HORROR */
-
-#horror{
- display:none;
- min-height:100vh;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 20%,#260008 0%,#100207 40%,#020203 100%);
-}
-
-#horror.active{
- display:block;
- animation:appear 1.2s;
-}
-
-@keyframes appear{
- from{opacity:0;filter:brightness(5) blur(8px)}
- to{opacity:1;filter:brightness(1) blur(0)}
-}
-
-.scanlines{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:20;
- opacity:.14;
- background:repeating-linear-gradient(
- transparent 0px,
- transparent 3px,
- #000 4px,
- #000 5px
- );
-}
-
-.noise{
- position:fixed;
- inset:0;
- z-index:19;
- pointer-events:none;
- opacity:.045;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.topbar{
- position:relative;
- z-index:3;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:20px 6%;
- border-bottom:1px solid #ff174422;
- background:#050307cc;
-}
-
-.logo{
- font-weight:900;
- letter-spacing:4px;
- font-size:16px;
- color:#ff1744;
- text-shadow:0 0 15px red;
-}
-
-.status{
- color:#ff455e;
- font-family:'Share Tech Mono',monospace;
- font-size:11px;
- letter-spacing:2px;
-}
-
-.blink{
- animation:blink 1s infinite;
-}
-
-@keyframes blink{
- 50%{opacity:.15}
-}
-
-.hero{
- position:relative;
- z-index:2;
- max-width:1050px;
- margin:auto;
- padding:90px 20px 50px;
- text-align:center;
-}
-
-.warning{
- display:inline-block;
- border:1px solid #ff174455;
- color:#ff536a;
- padding:9px 15px;
- font-size:10px;
- letter-spacing:4px;
- background:#ff00100a;
-}
-
-.horror-title{
- font-size:clamp(42px,10vw,100px);
- line-height:1;
- font-weight:900;
- letter-spacing:-3px;
- color:#f5e9ec;
- margin:30px 0 12px;
- text-shadow:5px 0 #8d001e,-5px 0 #21000a,0 0 35px #ff001b55;
- animation:distort 5s infinite;
-}
-
-@keyframes distort{
- 0%,94%,100%{transform:translateX(0);text-shadow:5px 0 #8d001e,-5px 0 #21000a}
- 95%{transform:translateX(4px);text-shadow:-7px 0 red,7px 0 blue}
- 97%{transform:translateX(-4px)}
-}
-
-.subtitle{
- color:#9b858c;
- font-family:'Share Tech Mono',monospace;
- font-size:13px;
- letter-spacing:3px;
-}
-
-.redline{
- height:1px;
- max-width:550px;
- margin:35px auto;
- background:linear-gradient(90deg,transparent,#ff1744,transparent);
-}
-
-.eye-container{
- width:190px;
- height:110px;
- margin:30px auto;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- filter:drop-shadow(0 0 25px red);
-}
-
-.eye{
- width:150px;
- height:65px;
- background:#ddd;
- border-radius:100% 0 100% 0;
- transform:rotate(45deg);
- position:relative;
- overflow:hidden;
- box-shadow:0 0 30px #ff1744;
-}
-
-.pupil{
- position:absolute;
- width:38px;
- height:38px;
- background:#080000;
- border-radius:50%;
- top:14px;
- left:56px;
- box-shadow:0 0 12px #000;
-}
-
-.pupil:after{
- content:"";
- position:absolute;
- width:9px;
- height:9px;
- background:white;
- border-radius:50%;
- top:6px;
- left:8px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:14px;
- max-width:850px;
- margin:45px auto;
- text-align:left;
-}
-
-.horror-card{
- padding:22px;
- border:1px solid #ff17442a;
- background:linear-gradient(135deg,#16060b,#080508);
- transition:.3s;
- cursor:pointer;
-}
-
-.horror-card:hover{
- border-color:#ff1744;
- box-shadow:0 0 30px #ff001b22;
- transform:translateY(-4px);
-}
-
-.card-icon{
- font-size:25px;
- color:#ff1744;
- margin-bottom:13px;
-}
-
-.card-title{
- color:#ff5268;
- font-size:12px;
- letter-spacing:2px;
- margin-bottom:10px;
-}
-
-.card-text{
- color:#927d84;
- font-family:'Share Tech Mono',monospace;
- font-size:12px;
- line-height:1.7;
-}
-
-.terminal{
- max-width:850px;
- margin:30px auto;
- background:#030303;
- border:1px solid #ff174455;
- padding:20px;
- text-align:left;
- box-shadow:0 0 35px #ff001b0c;
-}
-
-.terminal-head{
- color:#ff1744;
- font-size:11px;
- letter-spacing:3px;
- border-bottom:1px solid #ff174433;
- padding-bottom:12px;
-}
-
-#terminalText{
- font-family:'Share Tech Mono',monospace;
- color:#d94c60;
- font-size:12px;
- line-height:2;
- min-height:125px;
- white-space:pre-wrap;
-}
-
-.terminal-button{
- background:#250008;
- color:#ff455c;
- border:1px solid #ff1744;
- padding:12px 18px;
- font-size:10px;
- letter-spacing:2px;
- margin-top:10px;
-}
-
-.terminal-button:hover{
- background:#650018;
-}
-
-.footer{
- text-align:center;
- color:#4d353d;
- font-size:9px;
- letter-spacing:4px;
- padding:45px 10px;
-}
-
-#scare{
- display:none;
- position:fixed;
- inset:0;
- z-index:50;
- background:#000;
- align-items:center;
- justify-content:center;
- text-align:center;
-}
-
-#scare.show{
- display:flex;
- animation:scareFlash .15s infinite;
-}
-
-.scare-face{
- color:#ff001e;
- font-size:clamp(65px,20vw,170px);
- text-shadow:0 0 25px red,0 0 70px red;
- animation:faceShake .08s infinite;
-}
-
-.scare-caption{
- color:white;
- font-family:'Share Tech Mono',monospace;
- letter-spacing:5px;
- font-size:13px;
-}
-
-@keyframes scareFlash{
- 0%,100%{background:#000}
- 50%{background:#260008}
-}
-
-@keyframes faceShake{
- 0%{transform:translate(0,0) scale(1)}
- 50%{transform:translate(5px,-3px) scale(1.1)}
- 100%{transform:translate(-4px,2px) scale(.95)}
-}
-
-#soundButton{
- position:fixed;
- bottom:15px;
- right:15px;
- z-index:25;
- border:1px solid #ff174455;
- color:#ff5268;
- background:#100207;
- padding:10px 13px;
- font-size:10px;
- letter-spacing:2px;
-}
-
-#toast{
- position:fixed;
- top:75px;
- left:50%;
- transform:translateX(-50%);
- z-index:40;
- background:#170007;
- border:1px solid red;
- color:#ff5a6b;
- padding:12px 18px;
- font-family:'Share Tech Mono',monospace;
- font-size:11px;
- text-align:center;
- display:none;
- width:max-content;
- max-width:90%;
-}
-
-body.terror{
- animation:bodyGlitch .15s;
-}
-
-@keyframes bodyGlitch{
- 0%{transform:translateX(0);filter:none}
- 25%{transform:translateX(3px);filter:hue-rotate(60deg)}
- 50%{transform:translateX(-3px);filter:contrast(2)}
- 75%{transform:translateX(2px);filter:invert(.1)}
- 100%{transform:translateX(0);filter:none}
-}
-
-@media(max-width:600px){
- .hero{padding-top:65px}
- .topbar{padding:16px}
- .logo{font-size:12px}
- .status{font-size:9px}
- .grid{grid-template-columns:1fr}
-}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:white;font-family:Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#game{position:fixed;inset:0}
+#hud{position:fixed;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
+.stat{background:#08080bdc;border:1px solid #a4002b;padding:10px 14px;font-size:11px;letter-spacing:2px;box-shadow:0 0 15px #ff002522}
+#objective{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#08080bdd;border:1px solid #7e001e;padding:10px 15px;font-size:11px;text-align:center;z-index:3;max-width:90%;width:max-content}
+#message{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);z-index:5;background:#090408dd;border:1px solid #ff1744;padding:12px 18px;font-size:12px;text-align:center;display:none;max-width:90%}
+#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffffff66;font-size:20px;pointer-events:none;z-index:2}
+#mobile{position:fixed;bottom:15px;left:12px;right:12px;display:none;justify-content:space-between;align-items:end;z-index:6;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px;pointer-events:auto}
+.pad button,.actions button{background:#10080de0;border:1px solid #a90032;color:#fff;border-radius:10px;font-size:18px;width:48px;height:48px}
+.pad button:active,.actions button:active{background:#810021}
+.actions{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+.actions button{width:65px;height:48px;font-size:11px;letter-spacing:1px}
+#overlay{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse,#26000c,#050306 70%);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:min(460px,100%);padding:30px 23px;background:#09070bea;border:1px solid #a00032;box-shadow:0 0 70px #ff002522;text-align:center}
+.logo{font-size:12px;letter-spacing:6px;color:#ff1744}
+h1{font-size:clamp(30px,8vw,52px);margin:20px 0;color:#fff;text-shadow:0 0 20px #e00035}
+.description{font-size:13px;line-height:1.8;color:#b6a9af;margin:20px 0}
+.mainbtn{width:100%;padding:16px;background:#990025;color:white;border:1px solid #ff4268;font-weight:bold;letter-spacing:3px;font-size:13px;margin-top:10px}
+.mainbtn:hover{background:#d00036}
+.note{font-size:10px;color:#705e65;margin-top:20px;line-height:1.6}
+#jumpscare{position:fixed;inset:0;z-index:30;background:#050000;display:none;align-items:center;justify-content:center;flex-direction:column}
+#jumpscare.show{display:flex;animation:flash .12s infinite}
+.face{width:min(65vw,360px);height:min(65vw,360px);border-radius:50%;background:radial-gradient(circle at 50% 40%,#eee 0%,#aaa 25%,#40131b 55%,#080000 75%);position:relative;box-shadow:0 0 80px #e00020;animation:shake .07s infinite}
+.eye{position:absolute;top:32%;width:23%;height:13%;background:#090000;border-radius:50%;box-shadow:0 0 20px red}
+.eye:after{content:"";position:absolute;left:40%;top:10%;width:18%;height:80%;background:#ff001e;border-radius:50%;box-shadow:0 0 12px red}
+.eye.left{left:18%}.eye.right{right:18%}
+.mouth{position:absolute;left:27%;top:59%;width:46%;height:23%;background:#090000;border-radius:10% 10% 50% 50%;border:5px solid #300006;overflow:hidden}
+.teeth{position:absolute;top:0;left:0;right:0;height:25%;background:repeating-linear-gradient(90deg,#eee 0 10px,#111 10px 13px)}
+#scareText{font-size:clamp(18px,5vw,30px);color:red;letter-spacing:5px;margin-top:25px;text-shadow:0 0 20px red}
+@keyframes flash{0%,100%{background:#050000}50%{background:#52000b}}
+@keyframes shake{0%{transform:translate(0,0) scale(1)}25%{transform:translate(8px,-4px) scale(1.08)}50%{transform:translate(-8px,5px) scale(.96)}75%{transform:translate(4px,3px) scale(1.1)}}
+#fade{position:fixed;inset:0;background:#000;z-index:15;pointer-events:none;opacity:0}
+@media(max-width:800px){#mobile{display:flex}#objective{top:65px}.stat{font-size:9px;padding:8px}}
 </style>
 </head>
-
 <body>
 
-<!-- ROMANTISCHER ANFANG -->
+<div id="game"></div>
 
-<section id="romance">
- <div class="romance-glow"></div>
- <div id="hearts"></div>
+<div id="hud">
+ <div class="stat">🗝 SCHLÜSSEL: <span id="keys">0/1</span></div>
+ <div class="stat">❤️ <span id="health">100</span>%</div>
+</div>
 
- <div class="romance-card">
-  <div class="romance-top">A MESSAGE JUST FOR YOU</div>
+<div id="objective">FINDE DEN SCHLÜSSEL.</div>
+<div id="crosshair">+</div>
+<div id="message"></div>
 
-  <div class="romance-title">My Darling.</div>
-
-  <div class="heart">♥</div>
-
-  <div class="romance-sub">
-   Some hearts are too dangerous to love...
-  </div>
-
-  <div class="romance-message">
-   "I wanted to create something beautiful for you.<br>
-   Something special.<br>
-   Something you would never forget."
-  </div>
-
-  <button class="enter" id="enter">
-   OPEN MY HEART ♡
-  </button>
-
-  <div class="romance-footer">
-   MADE WITH LOVE · VERSION 01.00
-  </div>
+<div id="mobile">
+ <div class="pad">
+  <span></span><button data-move="forward">▲</button><span></span>
+  <button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
  </div>
-</section>
-
-<!-- HORROR ÜBERGANG -->
-
-<div id="transition">
- <div class="transition-text" id="transitionText">
-  INITIALIZING LOVE.EXE...
+ <div class="actions">
+  <button id="mobileUse">BENUTZEN</button>
+  <button id="mobileLight">LICHT</button>
  </div>
 </div>
 
-<!-- HORROR WEBSITE -->
-
-<main id="horror">
-
- <div class="scanlines"></div>
- <div class="noise"></div>
-
- <header class="topbar">
-  <div class="logo">PSYCHO.EXE</div>
-  <div class="status"><span class="blink">●</span> SYSTEM COMPROMISED</div>
- </header>
-
- <section class="hero">
-
-  <div class="warning">
-   ⚠ PRIVATE SYSTEM · UNAUTHORIZED ACCESS
+<div id="overlay">
+ <div class="card">
+  <div class="logo">UNKNOWN ENTITY PRESENTS</div>
+  <h1 id="title">THE LAST ROOM</h1>
+  <div class="description" id="description">
+   Du bist in einem verlassenen Gebäude aufgewacht.<br>
+   Die Türen sind verschlossen.<br>
+   Etwas bewegt sich in den Gängen.<br><br>
+   Finde den Schlüssel. Öffne den Ausgang.<br>
+   Lass dich nicht erwischen.
   </div>
-
-  <h1 class="horror-title">YOU ARE NOT ALONE.</h1>
-
-  <div class="subtitle">
-   WELCOME TO YOUR WORST MEMORY.
+  <button class="mainbtn" id="start">NACHTMARE STARTEN</button>
+  <div class="note">
+   HORROR · PSYCHOLOGICAL THRILLER · SURVIVAL<br><br>
+   PC: WASD · MAUS · E · F<br>
+   HANDY: TOUCH-STEUERUNG<br><br>
+   Enthält intensive Schreckmomente.
   </div>
-
-  <div class="redline"></div>
-
-  <div class="eye-container">
-   <div class="eye">
-    <div class="pupil" id="pupil"></div>
-   </div>
-  </div>
-
-  <div style="color:#ff263f;font-size:11px;letter-spacing:4px">
-   IT HAS BEEN WATCHING.
-  </div>
-
-  <div class="grid">
-
-   <div class="horror-card" onclick="openMessage()">
-    <div class="card-icon">☠</div>
-    <div class="card-title">UNKNOWN MESSAGE</div>
-    <div class="card-text">
-     You have received a message from an unknown source.
-     It was not supposed to reach you.
-    </div>
-   </div>
-
-   <div class="horror-card" onclick="openCamera()">
-    <div class="card-icon">◉</div>
-    <div class="card-title">CAMERA FEED</div>
-    <div class="card-text">
-     Signal detected. Something appears to be moving
-     in the darkness.
-    </div>
-   </div>
-
-   <div class="horror-card" onclick="openMemory()">
-    <div class="card-icon">⌁</div>
-    <div class="card-title">LOST MEMORY</div>
-    <div class="card-text">
-     There is something you forgot.
-     Something that remembers you.
-    </div>
-   </div>
-
-   <div class="horror-card" onclick="openFile()">
-    <div class="card-icon">▣</div>
-    <div class="card-title">CORRUPTED FILE</div>
-    <div class="card-text">
-     File corrupted. Contents unknown.
-     Do you really want to open it?
-    </div>
-   </div>
-
-  </div>
-
-  <div class="terminal">
-   <div class="terminal-head">
-    SYSTEM TERMINAL // LIVE CONNECTION
-   </div>
-
-   <div id="terminalText">
-    > Connecting to unknown server...
-    <br>> Connection established.
-    <br>> Something is wrong.
-   </div>
-
-   <button class="terminal-button" onclick="runTerminal()">
-    EXECUTE COMMAND
-   </button>
-  </div>
-
-  <div class="redline"></div>
-
-  <div style="font-size:11px;color:#7b515b;letter-spacing:3px">
-   THERE IS NO WAY BACK.
-  </div>
-
- </section>
-
- <footer class="footer">
-  PSYCHO.EXE · SYSTEM ERROR · DO NOT TRUST WHAT YOU SEE
- </footer>
-
-</main>
-
-<div id="scare">
- <div>
-  <div class="scare-face">◉</div>
-  <div class="scare-caption">YOU SHOULD NOT HAVE LOOKED.</div>
  </div>
 </div>
 
-<div id="toast"></div>
-
-<button id="soundButton" onclick="toggleSound()">
- SOUND: OFF
-</button>
+<div id="jumpscare">
+ <div class="face">
+  <div class="eye left"></div>
+  <div class="eye right"></div>
+  <div class="mouth"><div class="teeth"></div></div>
+ </div>
+ <div id="scareText">I FOUND YOU.</div>
+</div>
+<div id="fade"></div>
 
 <script>
+'use strict';
+
 const $=id=>document.getElementById(id);
+const game=$('game');
+const canvas=document.createElement('canvas');
+const ctx=canvas.getContext('2d');
+game.appendChild(canvas);
 
-let soundOn=false;
+let W=0,H=0;
+let running=false;
+let map=[];
+let mapSize=31;
+let player={x:1.5,y:1.5,angle:0};
+let monster={x:29.5,y:27.5,active:false,attack:0};
+let key={x:29.5,y:1.5,found:false};
+let exit={x:29.5,y:29.5};
+let health=100;
+let flashlight=true;
+let keys={};
+let touchMove={forward:false,back:false,left:false,right:false};
+let lastTime=0;
+let monsterTimer=0;
+let scareCooldown=0;
+let messageTimer=0;
 let audio=null;
-let scareTimer=null;
+let soundEnabled=false;
+let gameWon=false;
+let gameStarted=false;
+let mazeSeed=0;
+let lastMove=0;
 
-const messages=[
- "> New user detected...",
- "> Why are you still here?",
- "> I can see you.",
- "> Don't turn around.",
- "> Your screen is not empty.",
- "> Connection from UNKNOWN...",
- "> I remember your name.",
- "> ERROR: EXIT NOT FOUND.",
- "> Something is behind the interface.",
- "> You were warned."
-];
+const FOV=Math.PI/2.8;
+const RAYS=300;
+const MAX_DEPTH=22;
 
-let messageIndex=0;
-
-/* FLOATING HEARTS */
-
-function createHeart(){
- const heart=document.createElement('div');
- heart.className='floating-heart';
- heart.textContent=Math.random()>.5?'♥':'♡';
- heart.style.left=Math.random()*100+'%';
- heart.style.fontSize=(12+Math.random()*24)+'px';
- heart.style.animationDuration=(5+Math.random()*6)+'s';
-
- $('hearts').appendChild(heart);
-
- setTimeout(()=>heart.remove(),12000);
+function resize(){
+ W=canvas.width=innerWidth;
+ H=canvas.height=innerHeight;
 }
+window.addEventListener('resize',resize);
+resize();
 
-setInterval(createHeart,550);
+/* MAZE GENERATOR */
 
-/* TRANSITION */
+function generateMaze(){
+ map=Array.from({length:mapSize},()=>Array(mapSize).fill(1));
+ const stack=[[1,1]];
+ map[1][1]=0;
 
-$('enter').addEventListener('click',()=>{
- const transition=$('transition');
- const text=$('transitionText');
+ while(stack.length){
+  const [x,y]=stack[stack.length-1];
+  const directions=[[0,-2],[2,0],[0,2],[-2,0]].sort(()=>Math.random()-.5);
+  let moved=false;
 
- transition.classList.add('active');
-
- const sequence=[
-  'INITIALIZING LOVE.EXE...',
-  'LOADING MEMORIES...',
-  'ACCESSING UNKNOWN FILE...',
-  'ERROR: HEART NOT FOUND.',
-  'SOMETHING HAS ENTERED.',
-  'YOU SHOULD NOT BE HERE.'
- ];
-
- let i=0;
-
- const interval=setInterval(()=>{
-  text.textContent=sequence[i];
-  i++;
-
-  if(i>=sequence.length){
-   clearInterval(interval);
-
-   setTimeout(()=>{
-    $('romance').classList.add('hide');
-
-    setTimeout(()=>{
-     $('romance').style.display='none';
-     transition.classList.remove('active');
-     $('horror').classList.add('active');
-     startHorror();
-   },800);
-
-  },500);
+  for(const [dx,dy] of directions){
+   const nx=x+dx,ny=y+dy;
+   if(nx>0&&ny>0&&nx<mapSize-1&&ny<mapSize-1&&map[ny][nx]===1){
+    map[y+dy/2][x+dx/2]=0;
+    map[ny][nx]=0;
+    stack.push([nx,ny]);
+    moved=true;
+    break;
+   }
   }
- },550);
-});
-
-/* TERMINAL */
-
-function addTerminal(text){
- const terminal=$('terminalText');
- terminal.innerHTML+= '<br>'+text;
- terminal.scrollTop=terminal.scrollHeight;
-}
-
-function runTerminal(){
- const commands=[
-  '> ACCESSING SECRET DIRECTORY...',
-  '> WARNING: UNKNOWN ENTITY DETECTED.',
-  '> USER LOCATION: UNKNOWN.',
-  '> MEMORY FRAGMENT FOUND.',
-  '> WHY DID YOU OPEN THIS?',
-  '> CONNECTION CANNOT BE CLOSED.',
-  '> I AM STILL HERE.',
-  '> SYSTEM FAILURE.'
- ];
-
- const text=commands[Math.floor(Math.random()*commands.length)];
- addTerminal(text);
- glitch();
-
- if(soundOn)beep(100,0.2);
-}
-
-/* HORROR START */
-
-function startHorror(){
- addTerminal('> ROMANCE.EXE HAS BEEN TERMINATED.');
- addTerminal('> PSYCHO.EXE IS NOW ACTIVE.');
-
- setTimeout(()=>{
-  showToast('WARNING: UNKNOWN CONNECTION DETECTED');
- },2500);
-
- setTimeout(()=>{
-  addTerminal('> Someone is watching this session.');
- },5000);
-
- setTimeout(()=>{
-  showToast('DON\'T TRUST THE SCREEN.');
- },9000);
-
-}
-
-/* RANDOM EVENTS */
-
-function randomEvent(){
- if(!$('horror').classList.contains('active'))return;
-
- const events=[
-  'I KNOW YOU ARE HERE.',
-  'DON\'T LOOK BEHIND YOU.',
-  'WHY DID YOU LEAVE ME?',
-  'I NEVER LEFT.',
-  'THIS WAS NEVER A LOVE STORY.',
-  'YOU CANNOT DELETE ME.',
-  'STAY WITH ME.',
-  'I AM INSIDE THE SYSTEM.'
- ];
-
- if(Math.random()<.65){
-  showToast(events[Math.floor(Math.random()*events.length)]);
-  glitch();
+  if(!moved)stack.pop();
  }
 
- if(Math.random()<.15){
-  document.body.classList.add('terror');
-  setTimeout(()=>document.body.classList.remove('terror'),180);
+ // Öffne einen größeren Startbereich.
+ map[1][2]=0;
+ map[2][1]=0;
+
+ // Die Zielzellen bleiben erreichbar.
+ map[1][29]=0;
+ map[29][29]=0;
+ map[27][29]=0;
+
+ // Kleiner Raum am Schlüssel.
+ map[1][28]=0;
+ map[2][29]=0;
+
+ // Ein paar zusätzliche Räume und Durchgänge.
+ for(let i=0;i<12;i++){
+  const x=1+Math.floor(Math.random()*14)*2;
+  const y=1+Math.floor(Math.random()*14)*2;
+  if(x<30&&y<30){
+   map[y][x]=0;
+   if(x+1<30)map[y][x+1]=0;
+  }
  }
 }
 
-setInterval(randomEvent,11000);
-
-/* CARDS */
-
-function openMessage(){
- showToast('UNKNOWN: "I THOUGHT YOU WOULD NEVER COME BACK."');
- addTerminal('> MESSAGE RECEIVED FROM: UNKNOWN');
- glitch();
+function wallAt(x,y){
+ const ix=Math.floor(x),iy=Math.floor(y);
+ if(ix<0||iy<0||ix>=mapSize||iy>=mapSize)return true;
+ return map[iy][ix]===1;
 }
 
-function openCamera(){
- showToast('CAMERA FEED: NO SIGNAL. MOVEMENT DETECTED.');
- addTerminal('> CAMERA SIGNAL LOST.');
- if(soundOn)beep(75,.35);
+function canMove(x,y){
+ const r=.18;
+ return !wallAt(x-r,y-r)&&!wallAt(x+r,y-r)&&
+        !wallAt(x-r,y+r)&&!wallAt(x+r,y+r);
 }
-
-function openMemory(){
- showToast('MEMORY FRAGMENT: YOU WERE NOT ALONE.');
- addTerminal('> MEMORY RECOVERED: 01-UNKNOWN');
- glitch();
-}
-
-function openFile(){
- showToast('FILE OPENED: YOU_SHOULD_NOT_BE_HERE.EXE');
- addTerminal('> FILE EXECUTED.');
- setTimeout(()=>{
-  showScare();
- },1500);
-}
-
-/* GLITCH */
-
-function glitch(){
- document.body.classList.add('terror');
- setTimeout(()=>document.body.classList.remove('terror'),180);
-}
-
-/* JUMPSCARE */
-
-function showScare(){
- const scare=$('scare');
- scare.classList.add('show');
-
- if(soundOn){
-  beep(80,.7);
- }
-
- setTimeout(()=>{
-  scare.classList.remove('show');
- },900);
-}
-
-/* TOAST */
-
-function showToast(text){
- const toast=$('toast');
- toast.textContent=text;
- toast.style.display='block';
-
- clearTimeout(scareTimer);
-
- scareTimer=setTimeout(()=>{
-  toast.style.display='none';
- },3200);
-}
-
-/* EYE TRACKING */
-
-document.addEventListener('mousemove',e=>{
- const pupil=$('pupil');
- if(!pupil)return;
-
- const x=(e.clientX/innerWidth-.5)*18;
- const y=(e.clientY/innerHeight-.5)*8;
-
- pupil.style.transform=`translate(${x}px,${y}px)`;
-});
 
 /* SOUND */
 
-function toggleSound(){
- soundOn=!soundOn;
+function initAudio(){
+ if(audio)return;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ audio=new AC();
+ soundEnabled=true;
+}
 
- $('soundButton').textContent=soundOn?'SOUND: ON':'SOUND: OFF';
+function tone(freq,duration=.15,volume=.05,type='sine'){
+ if(!soundEnabled||!audio)return;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ osc.type=type;
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(volume,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ osc.connect(gain);
+ gain.connect(audio.destination);
+ osc.start();
+ osc.stop(audio.currentTime+duration);
+}
 
- if(soundOn){
-  audio=new(window.AudioContext||window.webkitAudioContext)();
-  beep(180,.15);
+function heartbeat(){
+ if(!running)return;
+ tone(65,.13,.055,'sine');
+ setTimeout(()=>tone(48,.16,.045,'sine'),180);
+}
+
+/* MESSAGE */
+
+function showMessage(text,time=2300){
+ const el=$('message');
+ el.textContent=text;
+ el.style.display='block';
+ messageTimer=time;
+}
+
+/* RAYCASTING */
+
+function castRay(angle){
+ const rayX=Math.cos(angle);
+ const rayY=Math.sin(angle);
+ let mapX=Math.floor(player.x);
+ let mapY=Math.floor(player.y);
+
+ const deltaX=Math.abs(1/rayX);
+ const deltaY=Math.abs(1/rayY);
+
+ let stepX,stepY,sideX,sideY;
+
+ if(rayX<0){
+  stepX=-1;
+  sideX=(player.x-mapX)*deltaX;
+ }else{
+  stepX=1;
+  sideX=(mapX+1-player.x)*deltaX;
+ }
+
+ if(rayY<0){
+  stepY=-1;
+  sideY=(player.y-mapY)*deltaY;
+ }else{
+  stepY=1;
+  sideY=(mapY+1-player.y)*deltaY;
+ }
+
+ let side=0,hit=0,steps=0;
+ while(!hit&&steps++<80){
+  if(sideX<sideY){
+   sideX+=deltaX;
+   mapX+=stepX;
+   side=0;
+  }else{
+   sideY+=deltaY;
+   mapY+=stepY;
+   side=1;
+  }
+  if(mapX<0||mapY<0||mapX>=mapSize||mapY>=mapSize){hit=1;break}
+  if(map[mapY][mapX]===1)hit=1;
+ }
+
+ let distance=side===0?sideX-deltaX:sideY-deltaY;
+ distance=Math.max(.001,distance);
+ let wallX=side===0?player.y+distance*rayY:player.x+distance*rayX;
+ wallX-=Math.floor(wallX);
+
+ return {distance,side,wallX};
+}
+
+function drawWorld(){
+ const sky=ctx.createLinearGradient(0,0,0,H/2);
+ sky.addColorStop(0,'#08070b');
+ sky.addColorStop(1,'#171015');
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,W,H/2);
+
+ const floor=ctx.createLinearGradient(0,H/2,0,H);
+ floor.addColorStop(0,'#181013');
+ floor.addColorStop(1,'#030304');
+ ctx.fillStyle=floor;
+ ctx.fillRect(0,H/2,W,H/2);
+
+ const strip=Math.max(1,W/RAYS);
+ const depthBuffer=[];
+
+ for(let i=0;i<RAYS;i++){
+  const rayAngle=player.angle-FOV/2+(i/RAYS)*FOV;
+  const hit=castRay(rayAngle);
+  const corrected=hit.distance*Math.cos(rayAngle-player.angle);
+  depthBuffer[i]=corrected;
+
+  const wallHeight=Math.min(H*2,H/(corrected||.001));
+  const top=H/2-wallHeight/2;
+
+  let shade=Math.max(12,150-corrected*8);
+  if(hit.side===1)shade*=.7;
+
+  const texture=Math.floor(hit.wallX*8)%2;
+  if(texture===0)shade*=.85;
+
+  const lightDistance=Math.sqrt(
+   Math.pow((player.x-hit.distance*Math.cos(rayAngle))-player.x,2)+
+   Math.pow((player.y-hit.distance*Math.sin(rayAngle))-player.y,2)
+  );
+
+  if(!flashlight)shade*=.35;
+  shade*=Math.max(.18,1-lightDistance/20);
+
+  const red=Math.floor(shade*.75);
+  const green=Math.floor(shade*.48);
+  const blue=Math.floor(shade*.48);
+
+  ctx.fillStyle=`rgb(${red},${green},${blue})`;
+  ctx.fillRect(i*strip,top,strip+1,wallHeight);
+
+  ctx.fillStyle='rgba(0,0,0,.18)';
+  ctx.fillRect(i*strip,top,1,wallHeight);
+ }
+
+ drawSprites(depthBuffer,strip);
+ drawLighting();
+}
+
+function drawSprites(depthBuffer,strip){
+ const sprites=[];
+
+ if(!key.found)sprites.push({x:key.x,y:key.y,type:'key'});
+ sprites.push({x:exit.x,y:exit.y,type:'exit'});
+ if(monster.active)sprites.push({x:monster.x,y:monster.y,type:'monster'});
+
+ sprites.sort((a,b)=>{
+  const da=Math.hypot(a.x-player.x,a.y-player.y);
+  const db=Math.hypot(b.x-player.x,b.y-player.y);
+  return db-da;
+ });
+
+ for(const s of sprites){
+  const dx=s.x-player.x;
+  const dy=s.y-player.y;
+  const distance=Math.hypot(dx,dy);
+  let angle=Math.atan2(dy,dx)-player.angle;
+
+  while(angle>Math.PI)angle-=Math.PI*2;
+  while(angle<-Math.PI)angle+=Math.PI*2;
+
+  if(Math.abs(angle)>FOV*.7)continue;
+
+  const screenX=(.5+angle/FOV)*W;
+  const size=Math.min(H*1.4,H/distance*.8);
+  const centerY=H/2;
+
+  const rayIndex=Math.floor(screenX/W*RAYS);
+  if(rayIndex>=0&&rayIndex<RAYS&&depthBuffer[rayIndex]<distance-.2)continue;
+
+  if(s.type==='key'){
+   const pulse=.8+Math.sin(performance.now()/200)*.2;
+   ctx.save();
+   ctx.translate(screenX,centerY);
+   ctx.scale(pulse,pulse);
+   ctx.shadowBlur=25;
+   ctx.shadowColor='#ffcf3b';
+   ctx.fillStyle='#ffd84c';
+   ctx.font=`bold ${Math.max(15,size*.35)}px Arial`;
+   ctx.textAlign='center';
+   ctx.fillText('✦',0,0);
+   ctx.fillText('⚿',0,size*.22);
+   ctx.restore();
+  }
+
+  if(s.type==='exit'){
+   ctx.save();
+   ctx.translate(screenX,centerY);
+   ctx.fillStyle='#210710';
+   ctx.fillRect(-size*.25,-size*.5,size*.5,size);
+   ctx.strokeStyle=key.found?'#ff1744':'#60404a';
+   ctx.lineWidth=4;
+   ctx.strokeRect(-size*.25,-size*.5,size*.5,size);
+   ctx.fillStyle='#ff1744';
+   ctx.beginPath();
+   ctx.arc(size*.14,0,4,0,Math.PI*2);
+   ctx.fill();
+   ctx.restore();
+  }
+
+  if(s.type==='monster'){
+   const visible=Math.max(.2,1-distance/15);
+   const bob=Math.sin(performance.now()/100)*size*.025;
+   ctx.save();
+   ctx.translate(screenX,centerY+bob);
+   ctx.globalAlpha=visible;
+   ctx.shadowBlur=35;
+   ctx.shadowColor='#ff001e';
+
+   // Schattenkörper
+   ctx.fillStyle='#030203';
+   ctx.beginPath();
+   ctx.ellipse(0,size*.1,size*.28,size*.47,0,0,Math.PI*2);
+   ctx.fill();
+
+   // Kopf
+   ctx.fillStyle='#b9a8a8';
+   ctx.beginPath();
+   ctx.ellipse(0,-size*.22,size*.22,size*.25,0,0,Math.PI*2);
+   ctx.fill();
+
+   // Augen
+   ctx.fillStyle='#ff001e';
+   ctx.shadowBlur=20;
+   ctx.beginPath();
+   ctx.arc(-size*.09,-size*.23,size*.035,0,Math.PI*2);
+   ctx.arc(size*.09,-size*.23,size*.035,0,Math.PI*2);
+   ctx.fill();
+
+   // Mund
+   ctx.fillStyle='#090000';
+   ctx.fillRect(-size*.1,-size*.12,size*.2,size*.12);
+
+   ctx.restore();
+  }
  }
 }
 
-function beep(frequency,duration){
- if(!soundOn||!audio)return;
+function drawLighting(){
+ const gradient=ctx.createRadialGradient(
+  W/2,H/2,20,W/2,H/2,Math.max(W,H)*.72
+ );
+ gradient.addColorStop(0,flashlight?'rgba(0,0,0,0)':'rgba(0,0,0,.65)');
+ gradient.addColorStop(.45,'rgba(0,0,0,.15)');
+ gradient.addColorStop(1,'rgba(0,0,0,.94)');
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,W,H);
 
- const oscillator=audio.createOscillator();
- const gain=audio.createGain();
-
- oscillator.type='sawtooth';
- oscillator.frequency.value=frequency;
-
- gain.gain.setValueAtTime(.04,audio.currentTime);
- gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
-
- oscillator.connect(gain);
- gain.connect(audio.destination);
-
- oscillator.start();
- oscillator.stop(audio.currentTime+duration);
+ if(flashlight){
+  const beam=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,H*.45);
+  beam.addColorStop(0,'rgba(255,240,210,.08)');
+  beam.addColorStop(.5,'rgba(255,240,210,.025)');
+  beam.addColorStop(1,'rgba(255,240,210,0)');
+  ctx.fillStyle=beam;
+  ctx.fillRect(0,0,W,H);
+ }
 }
-</script>
 
+/* MONSTER PATHFINDING */
+
+function findPath(){
+ const start=[Math.floor(monster.x),Math.floor(monster.y)];
+ const goal=[Math.floor(player.x),Math.floor(player.y)];
+ const queue=[[start[0],start[1],[]]];
+ const visited=new Set([start.join(',')]);
+
+ while(queue.length){
+  const [x,y,path]=queue.shift();
+  if(x===goal[0]&&y===goal[1])return path;
+
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const nx=x+dx,ny=y+dy;
+   const id=nx+','+ny;
+   if(nx<0||ny<0||nx>=mapSize||ny>=mapSize)continue;
+   if(map[ny][nx]!==0||visited.has(id))continue;
+   visited.add(id);
+   queue.push([nx,ny,[...path,[nx+.5,ny+.5]]]);
+  }
+ }
+ return [];
+}
+
+let monsterPath=[];
+let pathTimer=0;
+
+function updateMonster(dt){
+ if(!monster.active)return;
+
+ pathTimer-=dt;
+ if(pathTimer<=0){
+  monsterPath=findPath();
+  pathTimer=.6;
+ }
+
+ if(monsterPath.length){
+  const target=monsterPath[0];
+  const dx=target[0]-monster.x;
+  const dy=target[1]-monster.y;
+  const distance=Math.hypot(dx,dy);
+
+  if(distance<.15)monsterPath.shift();
+  else{
+   const speedMonster=1.0+(100-health)*.005;
+   const mx=dx/distance*speedMonster*dt;
+   const my=dy/distance*speedMonster*dt;
+
+   if(canMove(monster.x+mx,monster.y))monster.x+=mx;
+   if(canMove(monster.x,monster.y+my))monster.y+=my;
+  }
+ }
+
+ const distance=Math.hypot(monster.x-player.x,monster.y-player.y);
+
+ if(distance<1.15){
+  health-=dt*24;
+  $('health').textContent=Math.max(0,Math.floor(health));
+
+  if(Math.random()<.015)heartbeat();
+
+  if(health<=0){
+   jumpscare('IT CAUGHT YOU.');
+   setTimeout(()=>gameOver(),1200);
+  }
+ }
+
+ if(distance<4&&scareCooldown<=0){
+  if(Math.random()<.004){
+   showMessage('DU HÖRST SCHRITTE DIREKT HINTER DIR.');
+   scareCooldown=8;
+  }
+ }
+}
+
+/* PLAYER */
+
+function movePlayer(dt){
+ let forward=0,side=0;
+
+ if(keys['w']||keys['arrowup']||touchMove.forward)forward++;
+ if(keys['s']||keys['arrowdown']||touchMove.back)forward--;
+ if(keys['a']||keys['arrowleft']||touchMove.left)side--;
+ if(keys['d']||keys['arrowright']||touchMove.right)side++;
+
+ const length=Math.hypot(forward,side);
+ if(length>0){
+  forward/=length;
+  side/=length;
+ }
+
+ const speed=2.4;
+ const dx=(Math.cos(player.angle)*forward-Math.sin(player.angle)*side)*speed*dt;
+ const dy=(Math.sin(player.angle)*forward+Math.cos(player.angle)*side)*speed*dt;
+
+ if(canMove(player.x+dx,player.y))player.x+=dx;
+ if(canMove(player.x,player.y+dy))player.y+=dy;
+}
+
+/* INTERACTION */
+
+function interact(){
+ if(!running)return;
+
+ const fx=player.x+Math.cos(player.angle)*.9;
+ const fy=player.y+Math.sin(player.angle)*.9;
+
+ if(!key.found&&Math.hypot(player.x-key.x,player.y-key.y)<1.3){
+  key.found=true;
+  $('keys').textContent='1/1';
+  $('objective').textContent='SCHLÜSSEL GEFUNDEN. FINDE DEN AUSGANG.';
+  showMessage('DU HAST DEN SCHLÜSSEL GEFUNDEN.');
+  tone(700,.3,.08);
+  return;
+ }
+
+ if(Math.hypot(player.x-exit.x,player.y-exit.y)<1.6){
+  if(key.found){
+   winGame();
+  }else{
+   showMessage('DIE TÜR IST VERSCHLOSSEN. FINDE DEN SCHLÜSSEL.');
+  }
+  return;
+ }
+
+ const mx=Math.floor(fx),my=Math.floor(fy);
+ if(map[my]&&map[my][mx]===1){
+  showMessage('DIE WAND GIBT NICHT NACH.');
+ }
+}
+
+function toggleLight(){
+ flashlight=!flashlight;
+ showMessage(flashlight?'TASCHENLAMPE AN':'TASCHENLAMPE AUS');
+ tone(flashlight?450:150,.1,.04);
+}
+
+/* HORROR EVENTS */
+
+function jumpscare(text='I FOUND YOU.'){
+ if(!running)return;
+ $('scareText').textContent=text;
+ $('jumpscare').classList.add('show');
+ tone(55,.7,.15,'sawtooth');
+ setTimeout(()=>$('jumpscare').classList.remove('show'),1000);
+}
+
+function triggerEvent(){
+ if(!running)return;
+
+ const events=[
+  ()=>{showMessage('DU HAST ETWAS FLÜSTERN GEHÖRT.');tone(90,.4,.05)},
+  ()=>{showMessage('DIE LUFT WIRD PLÖTZLICH EISKALT.');},
+  ()=>{jumpscare('BEHIND YOU.');},
+  ()=>{showMessage('DEINE TASCHENLAMPE FLACKERT.');},
+  ()=>{showMessage('DU BIST NICHT ALLEIN.');tone(65,.3,.06)}
+ ];
+
+ const event=events[Math.floor(Math.random()*events.length)];
+ event();
+}
+
+/* GAME FLOW */
+
+function startGame(){
+ initAudio();
+ if(audio&&audio.state==='suspended')audio.resume();
+
+ generateMaze();
+ player={x:1.5,y:1.5,angle:0};
+ monster={x:29.5,y:27.5,active:false};
+ key={x:29.5,y:1.5,found:false};
+ exit={x:29.5,y:29.5};
+
+ health=100;
+ flashlight=true;
+ running=true;
+ gameWon=false;
+ monsterPath=[];
+ pathTimer=0;
+ monsterTimer=10;
+ scareCooldown=0;
+ messageTimer=0;
+
+ $('keys').textContent='0/1';
+ $('health').textContent='100';
+ $('objective').textContent='FINDE DEN SCHLÜSSEL.';
+ $('message').style.display='none';
+ $('overlay').style.display='none';
+ $('jumpscare').classList.remove('show');
+
+ lastTime=performance.now();
+ requestAnimationFrame(loop);
+ showMessage('DU BIST ALLEIN. ODER?',3000);
+}
+
+function winGame(){
+ if(!running)return;
+ running=false;
+ gameWon=true;
+ $('title').textContent='YOU ESCAPED';
+ $('description').innerHTML='Du hast den Ausgang gefunden.<br>Aber etwas ist dir gefolgt...<br><br><span style="color:#ff1744">DAS ENDE?</span>';
+ $('start').textContent='NOCHMAL SPIELEN';
+ $('overlay').style.display='flex';
+ tone(500,.6,.08);
+}
+
+function gameOver(){
+ running=false;
+ $('title').textContent='GAME OVER';
+ $('description').innerHTML='Du wurdest gefunden.<br><br><span style="color:#ff1744">DAS WESEN HAT DICH ERWISCHT.</span>';
+ $('start').textContent='NOCHMAL VERSUCHEN';
+ $('overlay').style.display='flex';
+}
+
+function loop(now){
+ if(!running)return;
+
+ const dt=Math.min((now-lastTime)/1000,.04);
+ lastTime=now;
+
+ movePlayer(dt);
+
+ monsterTimer-=dt;
+ scareCooldown-=dt;
+
+ if(monsterTimer<=0&&!monster.active){
+  monster.active=true;
+  monsterTimer=0;
+  showMessage('DU HÖRST SCHRITTE. ES IST ERWACHT.');
+  heartbeat();
+ }
+
+ updateMonster(dt);
+
+ if(messageTimer>0){
+  messageTimer-=dt*1000;
+  if(messageTimer<=0)$('message').style.display='none';
+ }
+
+ drawWorld();
+
+ requestAnimationFrame(loop);
+}
+
+/* INPUT */
+
+window.addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ keys[k]=true;
+
+ if(k==='e')interact();
+ if(k==='f')toggleLight();
+ if(k==='escape'&&document.pointerLockElement){
+  document.exitPointerLock();
+ }
+});
+
+window.addEventListener('keyup',e=>{
+ keys[e.key.toLowerCase()]=false;
+});
+
+canvas.addEventListener('click',()=>{
+ if(innerWidth>800&&running&&canvas.requestPointerLock){
+  canvas.requestPointerLock();
+ }
+});
+
+document.addEventListener('mousemove',e=>{
+ if(document.pointerLockElement===canvas&&running){
+  player.angle+=e.movementX*.0025;
+ }
+});
+
+let lastTouchX=0;
+canvas.addEventListener('touchstart',e=>{
+ if(e.touches.length){
+  lastTouchX=e.touches[0].clientX;
+ }
+},{passive:true});
+
+canvas.addEventListener('touchmove',e=>{
+ if(e.touches.length&&running){
+  const x=e.touches[0].clientX;
+  const dx=x-lastTouchX;
+  player.angle+=dx*.006;
+  lastTouchX=x;
+ }
+},{passive:true});
+
+document.querySelectorAll('[data-move]').forEach(button=>{
+ const direction=button.dataset.move;
+
+ button.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  touchMove[direction]=true;
+ });
+
+ ['pointerup','pointercancel','pointerleave'].forEach(type=>{
+  button.addEventListener(type,()=>{
+   touchMove[direction]=false;
+  });
+ });
+});
+
+$('mobileUse').addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ interact();
+});
+
+$('mobileLight').addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ toggleLight();
+});
+
+$('start').addEventListener('click',startGame);
+
+/* Initial screen */
+</script>
 </body>
 </html>
