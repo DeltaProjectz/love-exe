@@ -2,817 +2,993 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Somali Temple Run – Nightmare Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROMANCE.EXE — PSYCHO.EXE</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Share+Tech+Mono&display=swap');
+
+:root{
+ --red:#ff1744;
+ --pink:#ff4e91;
+ --dark:#050307;
+ --white:#f8e9ef;
+}
+
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b16;color:white;font-family:Arial,sans-serif}
-button{cursor:pointer;touch-action:none;font-weight:bold}
-#game{position:fixed;inset:0}
-canvas{display:block;width:100%;height:100%;touch-action:none}
 
-#loading{
- position:fixed;inset:0;z-index:100;background:#080b16;
- display:flex;align-items:center;justify-content:center;text-align:center;padding:25px
+html,body{
+ margin:0;
+ width:100%;
+ min-height:100%;
+ background:#050307;
+ color:white;
+ font-family:'Orbitron',sans-serif;
+ overflow-x:hidden;
 }
-.loader{width:min(380px,100%)}
-.loader h1{font-size:25px}
-.bar{height:9px;background:#263445;border-radius:20px;overflow:hidden;margin:20px 0}
-#barfill{height:100%;width:5%;background:linear-gradient(90deg,#087acb,#19d7dc);transition:width .3s}
-#loadtext{color:#a8c4d6;font-size:13px;line-height:1.6}
-#error{color:#ff7373;font-size:13px;white-space:pre-wrap;margin-top:12px}
 
-#hud{
- position:absolute;top:10px;left:9px;right:9px;z-index:5;
- display:flex;justify-content:space-between;gap:5px;pointer-events:none
+body{
+ min-height:100vh;
 }
-.stat{
- background:#071321e8;border:1px solid #ffffff35;
- border-radius:11px;padding:8px 10px;text-align:center;min-width:60px
-}
-.stat small{display:block;color:#a8c3d5;font-size:9px;letter-spacing:1px}
-.stat strong{display:block;font-size:18px;margin-top:3px}
-#zone{
- position:absolute;top:80px;left:50%;transform:translateX(-50%);
- z-index:5;background:#071321dd;border:1px solid #ffffff40;
- border-radius:20px;padding:8px 14px;font-size:12px;font-weight:bold;white-space:nowrap
-}
-#powerstatus{
- position:absolute;top:120px;left:50%;transform:translateX(-50%);
- z-index:5;font-size:12px;font-weight:bold;text-shadow:0 2px 6px black;
- white-space:nowrap
-}
-#controls{
- position:absolute;bottom:15px;left:0;right:0;z-index:6;
- display:flex;justify-content:space-between;padding:0 12px;pointer-events:none
-}
-.group{display:flex;gap:8px;pointer-events:auto}
-.ctrl{
- width:57px;height:57px;border-radius:16px;
- background:#071321dd;border:1px solid #ffffff60;
- color:white;font-size:23px
-}
-.ctrl:active{background:#087acb}
-#overlay{
- position:absolute;inset:0;z-index:20;background:#050b16ed;
- display:flex;align-items:center;justify-content:center;padding:18px
-}
-.card{
- width:min(440px,100%);background:#102334;
- border:1px solid #ffffff35;border-radius:22px;
- padding:25px;text-align:center;box-shadow:0 20px 70px #000b
-}
-.logo{font-size:46px}
-h1{font-size:26px;margin:9px 0}
-.desc{color:#b7cbd8;font-size:14px;line-height:1.6;margin:15px 0 20px}
-.mainbtn{
- display:block;width:100%;padding:15px;margin-top:10px;
- border:0;border-radius:13px;color:white;font-size:16px;
- background:linear-gradient(90deg,#087acb,#13b9d1)
-}
-.secondary{background:#263e53}
-.hidden{display:none!important}
 
-#levelmsg{
- position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
- z-index:8;font-size:30px;font-weight:1000;text-align:center;
- text-shadow:0 3px 15px black;pointer-events:none;opacity:0;
- transition:opacity .2s;white-space:nowrap
+button{
+ font-family:inherit;
+ cursor:pointer;
 }
-#levelmsg.show{opacity:1}
+
+#romance{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#55152e 0%,#210b19 42%,#08050b 100%);
+ transition:opacity 1s,filter 1s;
+}
+
+#romance.hide{
+ opacity:0;
+ filter:blur(20px);
+ pointer-events:none;
+}
+
+.romance-glow{
+ position:absolute;
+ width:500px;
+ height:500px;
+ border-radius:50%;
+ background:#ff276b;
+ filter:blur(150px);
+ opacity:.18;
+ animation:glow 5s infinite alternate;
+}
+
+@keyframes glow{
+ from{transform:scale(.8);opacity:.12}
+ to{transform:scale(1.2);opacity:.3}
+}
+
+.romance-card{
+ position:relative;
+ z-index:2;
+ width:min(500px,90%);
+ text-align:center;
+ padding:35px 25px;
+ border:1px solid #ff8aaa55;
+ background:#190b16aa;
+ backdrop-filter:blur(18px);
+ box-shadow:0 0 60px #ff17552a;
+ border-radius:8px;
+}
+
+.romance-top{
+ color:#ff9ab9;
+ font-size:10px;
+ letter-spacing:5px;
+}
+
+.romance-title{
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;
+ font-size:clamp(42px,10vw,75px);
+ font-weight:400;
+ color:#ffe5ed;
+ margin:24px 0 10px;
+ text-shadow:0 0 25px #ff458b;
+}
+
+.romance-sub{
+ color:#f6b9cb;
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;
+ font-size:23px;
+ margin-bottom:28px;
+}
+
+.heart{
+ font-size:48px;
+ display:inline-block;
+ animation:heartbeat 1.3s infinite;
+ filter:drop-shadow(0 0 18px #ff286a);
+}
+
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.2)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.12)}
+}
+
+.romance-message{
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+ line-height:1.6;
+ color:#ffd8e4;
+ margin:20px auto 28px;
+ max-width:350px;
+}
+
+.enter{
+ border:1px solid #ff8eae;
+ color:white;
+ background:linear-gradient(90deg,#8e1648,#e52c70);
+ padding:15px 30px;
+ letter-spacing:3px;
+ font-size:12px;
+ box-shadow:0 0 25px #ff286a55;
+ transition:.3s;
+}
+
+.enter:hover{
+ transform:scale(1.05);
+ box-shadow:0 0 40px #ff286a;
+}
+
+.romance-footer{
+ color:#a66a80;
+ font-size:9px;
+ letter-spacing:3px;
+ margin-top:28px;
+}
+
+#hearts{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+}
+
+.floating-heart{
+ position:absolute;
+ bottom:-40px;
+ color:#ff6d9e;
+ opacity:0;
+ animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.8}
+ 100%{transform:translateY(-110vh) rotate(50deg);opacity:0}
+}
+
+/* TRANSITION */
+
+#transition{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ display:none;
+ background:#000;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+
+#transition.active{
+ display:flex;
+ animation:flash .12s infinite;
+}
+
+.transition-text{
+ font-family:'Share Tech Mono',monospace;
+ color:#ff1744;
+ font-size:clamp(18px,5vw,30px);
+ text-shadow:0 0 20px red;
+}
+
+@keyframes flash{
+ 0%,100%{background:#000}
+ 50%{background:#190006}
+}
+
+/* HORROR */
+
+#horror{
+ display:none;
+ min-height:100vh;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 20%,#260008 0%,#100207 40%,#020203 100%);
+}
+
+#horror.active{
+ display:block;
+ animation:appear 1.2s;
+}
+
+@keyframes appear{
+ from{opacity:0;filter:brightness(5) blur(8px)}
+ to{opacity:1;filter:brightness(1) blur(0)}
+}
+
+.scanlines{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
+ opacity:.14;
+ background:repeating-linear-gradient(
+ transparent 0px,
+ transparent 3px,
+ #000 4px,
+ #000 5px
+ );
+}
+
+.noise{
+ position:fixed;
+ inset:0;
+ z-index:19;
+ pointer-events:none;
+ opacity:.045;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.topbar{
+ position:relative;
+ z-index:3;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 6%;
+ border-bottom:1px solid #ff174422;
+ background:#050307cc;
+}
+
+.logo{
+ font-weight:900;
+ letter-spacing:4px;
+ font-size:16px;
+ color:#ff1744;
+ text-shadow:0 0 15px red;
+}
+
+.status{
+ color:#ff455e;
+ font-family:'Share Tech Mono',monospace;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.blink{
+ animation:blink 1s infinite;
+}
+
+@keyframes blink{
+ 50%{opacity:.15}
+}
+
+.hero{
+ position:relative;
+ z-index:2;
+ max-width:1050px;
+ margin:auto;
+ padding:90px 20px 50px;
+ text-align:center;
+}
+
+.warning{
+ display:inline-block;
+ border:1px solid #ff174455;
+ color:#ff536a;
+ padding:9px 15px;
+ font-size:10px;
+ letter-spacing:4px;
+ background:#ff00100a;
+}
+
+.horror-title{
+ font-size:clamp(42px,10vw,100px);
+ line-height:1;
+ font-weight:900;
+ letter-spacing:-3px;
+ color:#f5e9ec;
+ margin:30px 0 12px;
+ text-shadow:5px 0 #8d001e,-5px 0 #21000a,0 0 35px #ff001b55;
+ animation:distort 5s infinite;
+}
+
+@keyframes distort{
+ 0%,94%,100%{transform:translateX(0);text-shadow:5px 0 #8d001e,-5px 0 #21000a}
+ 95%{transform:translateX(4px);text-shadow:-7px 0 red,7px 0 blue}
+ 97%{transform:translateX(-4px)}
+}
+
+.subtitle{
+ color:#9b858c;
+ font-family:'Share Tech Mono',monospace;
+ font-size:13px;
+ letter-spacing:3px;
+}
+
+.redline{
+ height:1px;
+ max-width:550px;
+ margin:35px auto;
+ background:linear-gradient(90deg,transparent,#ff1744,transparent);
+}
+
+.eye-container{
+ width:190px;
+ height:110px;
+ margin:30px auto;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ filter:drop-shadow(0 0 25px red);
+}
+
+.eye{
+ width:150px;
+ height:65px;
+ background:#ddd;
+ border-radius:100% 0 100% 0;
+ transform:rotate(45deg);
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 0 30px #ff1744;
+}
+
+.pupil{
+ position:absolute;
+ width:38px;
+ height:38px;
+ background:#080000;
+ border-radius:50%;
+ top:14px;
+ left:56px;
+ box-shadow:0 0 12px #000;
+}
+
+.pupil:after{
+ content:"";
+ position:absolute;
+ width:9px;
+ height:9px;
+ background:white;
+ border-radius:50%;
+ top:6px;
+ left:8px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+ max-width:850px;
+ margin:45px auto;
+ text-align:left;
+}
+
+.horror-card{
+ padding:22px;
+ border:1px solid #ff17442a;
+ background:linear-gradient(135deg,#16060b,#080508);
+ transition:.3s;
+ cursor:pointer;
+}
+
+.horror-card:hover{
+ border-color:#ff1744;
+ box-shadow:0 0 30px #ff001b22;
+ transform:translateY(-4px);
+}
+
+.card-icon{
+ font-size:25px;
+ color:#ff1744;
+ margin-bottom:13px;
+}
+
+.card-title{
+ color:#ff5268;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-bottom:10px;
+}
+
+.card-text{
+ color:#927d84;
+ font-family:'Share Tech Mono',monospace;
+ font-size:12px;
+ line-height:1.7;
+}
+
+.terminal{
+ max-width:850px;
+ margin:30px auto;
+ background:#030303;
+ border:1px solid #ff174455;
+ padding:20px;
+ text-align:left;
+ box-shadow:0 0 35px #ff001b0c;
+}
+
+.terminal-head{
+ color:#ff1744;
+ font-size:11px;
+ letter-spacing:3px;
+ border-bottom:1px solid #ff174433;
+ padding-bottom:12px;
+}
+
+#terminalText{
+ font-family:'Share Tech Mono',monospace;
+ color:#d94c60;
+ font-size:12px;
+ line-height:2;
+ min-height:125px;
+ white-space:pre-wrap;
+}
+
+.terminal-button{
+ background:#250008;
+ color:#ff455c;
+ border:1px solid #ff1744;
+ padding:12px 18px;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:10px;
+}
+
+.terminal-button:hover{
+ background:#650018;
+}
+
+.footer{
+ text-align:center;
+ color:#4d353d;
+ font-size:9px;
+ letter-spacing:4px;
+ padding:45px 10px;
+}
 
 #scare{
- position:fixed;inset:0;z-index:50;display:none;
- align-items:center;justify-content:center;
- background:radial-gradient(circle,#9b0000 0%,#260000 55%,#000 100%);
- animation:flash .12s infinite alternate
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:50;
+ background:#000;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
 }
-#scare.active{display:flex}
-#scareFace{
- font-size:min(48vw,260px);filter:drop-shadow(0 0 35px red);
- animation:shake .08s infinite alternate;transform:scale(1.2)
-}
-#scareText{
- position:absolute;bottom:12%;font-size:24px;font-weight:1000;
- letter-spacing:5px;color:white;text-shadow:0 0 15px red
-}
-@keyframes flash{from{filter:brightness(.7)}to{filter:brightness(1.4)}}
-@keyframes shake{from{transform:translate(-8px,-5px) rotate(-5deg) scale(1.2)}to{transform:translate(8px,5px) rotate(5deg) scale(1.4)}}
 
-@media(max-width:390px){
- .stat{padding:7px 6px;min-width:53px}
- .stat strong{font-size:16px}
- .ctrl{width:52px;height:52px}
- h1{font-size:23px}
+#scare.show{
+ display:flex;
+ animation:scareFlash .15s infinite;
+}
+
+.scare-face{
+ color:#ff001e;
+ font-size:clamp(65px,20vw,170px);
+ text-shadow:0 0 25px red,0 0 70px red;
+ animation:faceShake .08s infinite;
+}
+
+.scare-caption{
+ color:white;
+ font-family:'Share Tech Mono',monospace;
+ letter-spacing:5px;
+ font-size:13px;
+}
+
+@keyframes scareFlash{
+ 0%,100%{background:#000}
+ 50%{background:#260008}
+}
+
+@keyframes faceShake{
+ 0%{transform:translate(0,0) scale(1)}
+ 50%{transform:translate(5px,-3px) scale(1.1)}
+ 100%{transform:translate(-4px,2px) scale(.95)}
+}
+
+#soundButton{
+ position:fixed;
+ bottom:15px;
+ right:15px;
+ z-index:25;
+ border:1px solid #ff174455;
+ color:#ff5268;
+ background:#100207;
+ padding:10px 13px;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+#toast{
+ position:fixed;
+ top:75px;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:40;
+ background:#170007;
+ border:1px solid red;
+ color:#ff5a6b;
+ padding:12px 18px;
+ font-family:'Share Tech Mono',monospace;
+ font-size:11px;
+ text-align:center;
+ display:none;
+ width:max-content;
+ max-width:90%;
+}
+
+body.terror{
+ animation:bodyGlitch .15s;
+}
+
+@keyframes bodyGlitch{
+ 0%{transform:translateX(0);filter:none}
+ 25%{transform:translateX(3px);filter:hue-rotate(60deg)}
+ 50%{transform:translateX(-3px);filter:contrast(2)}
+ 75%{transform:translateX(2px);filter:invert(.1)}
+ 100%{transform:translateX(0);filter:none}
+}
+
+@media(max-width:600px){
+ .hero{padding-top:65px}
+ .topbar{padding:16px}
+ .logo{font-size:12px}
+ .status{font-size:9px}
+ .grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<div id="game"></div>
+<!-- ROMANTISCHER ANFANG -->
 
-<div id="loading">
- <div class="loader">
-  <h1>🇸🇴 NIGHTMARE TEMPLE RUN</h1>
-  <div class="bar"><div id="barfill"></div></div>
-  <div id="loadtext">3D-Spiel wird vorbereitet ...</div>
-  <div id="error"></div>
- </div>
-</div>
+<section id="romance">
+ <div class="romance-glow"></div>
+ <div id="hearts"></div>
 
-<div id="hud">
- <div class="stat"><small>METER</small><strong id="score">0</strong></div>
- <div class="stat"><small>LEVEL</small><strong id="level">1</strong></div>
- <div class="stat"><small>MÜNZEN</small><strong id="coins">0</strong></div>
- <div class="stat"><small>REKORD</small><strong id="record">0</strong></div>
-</div>
+ <div class="romance-card">
+  <div class="romance-top">A MESSAGE JUST FOR YOU</div>
 
-<div id="zone">🇸🇴 SOMALI DESERT</div>
-<div id="powerstatus"></div>
-<div id="levelmsg">LEVEL UP!</div>
+  <div class="romance-title">My Darling.</div>
 
-<div id="controls">
- <div class="group">
-  <button class="ctrl" id="left">◀</button>
-  <button class="ctrl" id="right">▶</button>
- </div>
- <div class="group">
-  <button class="ctrl" id="slide">▼</button>
-  <button class="ctrl" id="jump">▲</button>
- </div>
-</div>
+  <div class="heart">♥</div>
 
-<div id="overlay">
- <div class="card">
-  <div class="logo">🏃🇸🇴👻</div>
-  <h1 id="title">NIGHTMARE TEMPLE RUN</h1>
-  <div class="desc" id="description">
-   Überlebe die endlose Somali-Welt!<br>
-   Sammle Münzen, benutze Power-ups und pass auf den Schattenwächter auf.
-   Mit jedem Level wird es schneller und gefährlicher.
+  <div class="romance-sub">
+   Some hearts are too dangerous to love...
   </div>
-  <button class="mainbtn" id="play">SPIEL STARTEN</button>
-  <button class="mainbtn secondary" id="help">STEUERUNG</button>
+
+  <div class="romance-message">
+   "I wanted to create something beautiful for you.<br>
+   Something special.<br>
+   Something you would never forget."
+  </div>
+
+  <button class="enter" id="enter">
+   OPEN MY HEART ♡
+  </button>
+
+  <div class="romance-footer">
+   MADE WITH LOVE · VERSION 01.00
+  </div>
+ </div>
+</section>
+
+<!-- HORROR ÜBERGANG -->
+
+<div id="transition">
+ <div class="transition-text" id="transitionText">
+  INITIALIZING LOVE.EXE...
  </div>
 </div>
+
+<!-- HORROR WEBSITE -->
+
+<main id="horror">
+
+ <div class="scanlines"></div>
+ <div class="noise"></div>
+
+ <header class="topbar">
+  <div class="logo">PSYCHO.EXE</div>
+  <div class="status"><span class="blink">●</span> SYSTEM COMPROMISED</div>
+ </header>
+
+ <section class="hero">
+
+  <div class="warning">
+   ⚠ PRIVATE SYSTEM · UNAUTHORIZED ACCESS
+  </div>
+
+  <h1 class="horror-title">YOU ARE NOT ALONE.</h1>
+
+  <div class="subtitle">
+   WELCOME TO YOUR WORST MEMORY.
+  </div>
+
+  <div class="redline"></div>
+
+  <div class="eye-container">
+   <div class="eye">
+    <div class="pupil" id="pupil"></div>
+   </div>
+  </div>
+
+  <div style="color:#ff263f;font-size:11px;letter-spacing:4px">
+   IT HAS BEEN WATCHING.
+  </div>
+
+  <div class="grid">
+
+   <div class="horror-card" onclick="openMessage()">
+    <div class="card-icon">☠</div>
+    <div class="card-title">UNKNOWN MESSAGE</div>
+    <div class="card-text">
+     You have received a message from an unknown source.
+     It was not supposed to reach you.
+    </div>
+   </div>
+
+   <div class="horror-card" onclick="openCamera()">
+    <div class="card-icon">◉</div>
+    <div class="card-title">CAMERA FEED</div>
+    <div class="card-text">
+     Signal detected. Something appears to be moving
+     in the darkness.
+    </div>
+   </div>
+
+   <div class="horror-card" onclick="openMemory()">
+    <div class="card-icon">⌁</div>
+    <div class="card-title">LOST MEMORY</div>
+    <div class="card-text">
+     There is something you forgot.
+     Something that remembers you.
+    </div>
+   </div>
+
+   <div class="horror-card" onclick="openFile()">
+    <div class="card-icon">▣</div>
+    <div class="card-title">CORRUPTED FILE</div>
+    <div class="card-text">
+     File corrupted. Contents unknown.
+     Do you really want to open it?
+    </div>
+   </div>
+
+  </div>
+
+  <div class="terminal">
+   <div class="terminal-head">
+    SYSTEM TERMINAL // LIVE CONNECTION
+   </div>
+
+   <div id="terminalText">
+    > Connecting to unknown server...
+    <br>> Connection established.
+    <br>> Something is wrong.
+   </div>
+
+   <button class="terminal-button" onclick="runTerminal()">
+    EXECUTE COMMAND
+   </button>
+  </div>
+
+  <div class="redline"></div>
+
+  <div style="font-size:11px;color:#7b515b;letter-spacing:3px">
+   THERE IS NO WAY BACK.
+  </div>
+
+ </section>
+
+ <footer class="footer">
+  PSYCHO.EXE · SYSTEM ERROR · DO NOT TRUST WHAT YOU SEE
+ </footer>
+
+</main>
 
 <div id="scare">
- <div id="scareFace">👹</div>
- <div id="scareText">DU BIST NICHT ALLEIN!</div>
+ <div>
+  <div class="scare-face">◉</div>
+  <div class="scare-caption">YOU SHOULD NOT HAVE LOOKED.</div>
+ </div>
 </div>
+
+<div id="toast"></div>
+
+<button id="soundButton" onclick="toggleSound()">
+ SOUND: OFF
+</button>
 
 <script>
 const $=id=>document.getElementById(id);
-</script>
 
-<script type="module">
-const $=id=>document.getElementById(id);
+let soundOn=false;
+let audio=null;
+let scareTimer=null;
 
-let THREE;
-let scene,camera,renderer,clock;
-let player,model;
-let running=false;
-let lane=0,distance=0,coins=0,level=1,speed=23;
-let jumpVelocity=0,jumping=false,sliding=0;
-let spawnTimer=0,record=Number(localStorage.getItem('somaliNightmareRecord')||0);
-let obstacles=[],coinObjects=[],powerObjects=[],scenery=[],marks=[];
-let zoneNumber=-1,swipe=null;
-let levelTimer=0,scareTimer=0,scareCooldown=0;
-let shield=0,magnet=0,turbo=0;
-let audioContext=null;
-let animationStarted=false;
-
-const LANE=2.6;
-const PLAYER_Z=4;
-
-const zones=[
- {name:'🇸🇴 SOMALI DESERT',sky:0xc9a16d,fog:0xc9a16d,ground:0xb78a52},
- {name:'🌊 SOMALI COAST',sky:0x66b8cf,fog:0x4c9aab,ground:0xb4a77b},
- {name:'🏛️ ANCIENT CITY',sky:0xa99a83,fog:0x95816d,ground:0x8e795d},
- {name:'🌋 NIGHTMARE VALLEY',sky:0x30243e,fog:0x30243e,ground:0x423b46},
- {name:'💀 SHADOW TEMPLE',sky:0x171323,fog:0x171323,ground:0x332a3c},
- {name:'✨ GOLDEN TEMPLE',sky:0xd9bd76,fog:0xb99b56,ground:0xa58a4d}
+const messages=[
+ "> New user detected...",
+ "> Why are you still here?",
+ "> I can see you.",
+ "> Don't turn around.",
+ "> Your screen is not empty.",
+ "> Connection from UNKNOWN...",
+ "> I remember your name.",
+ "> ERROR: EXIT NOT FOUND.",
+ "> Something is behind the interface.",
+ "> You were warned."
 ];
 
-const mat=(color,metalness=0,roughness=.8)=>
- new THREE.MeshStandardMaterial({color,metalness,roughness});
+let messageIndex=0;
 
-function loading(percent,text){
- $('barfill').style.width=percent+'%';
- $('loadtext').textContent=text;
+/* FLOATING HEARTS */
+
+function createHeart(){
+ const heart=document.createElement('div');
+ heart.className='floating-heart';
+ heart.textContent=Math.random()>.5?'♥':'♡';
+ heart.style.left=Math.random()*100+'%';
+ heart.style.fontSize=(12+Math.random()*24)+'px';
+ heart.style.animationDuration=(5+Math.random()*6)+'s';
+
+ $('hearts').appendChild(heart);
+
+ setTimeout(()=>heart.remove(),12000);
 }
 
-function sound(freq=100,duration=.18,type='sawtooth',volume=.08){
- try{
-  if(!audioContext)audioContext=new AudioContext();
-  if(audioContext.state==='suspended')audioContext.resume();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  osc.type=type;
-  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(Math.max(25,freq*.45),audioContext.currentTime+duration);
-  gain.gain.setValueAtTime(volume,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.connect(gain);gain.connect(audioContext.destination);
-  osc.start();osc.stop(audioContext.currentTime+duration);
- }catch(e){}
-}
+setInterval(createHeart,550);
 
-function addBox(parent,x,y,z,w,h,d,material){
- const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- parent.add(mesh);
- return mesh;
-}
+/* TRANSITION */
 
-function init(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(zones[0].sky);
- scene.fog=new THREE.Fog(zones[0].fog,35,110);
+$('enter').addEventListener('click',()=>{
+ const transition=$('transition');
+ const text=$('transitionText');
 
- camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,220);
- camera.position.set(0,6,11);
- camera.lookAt(0,1,-8);
+ transition.classList.add('active');
 
- renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
- renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
- renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.15;
- $('game').appendChild(renderer.domElement);
+ const sequence=[
+  'INITIALIZING LOVE.EXE...',
+  'LOADING MEMORIES...',
+  'ACCESSING UNKNOWN FILE...',
+  'ERROR: HEART NOT FOUND.',
+  'SOMETHING HAS ENTERED.',
+  'YOU SHOULD NOT BE HERE.'
+ ];
 
- clock=new THREE.Clock();
+ let i=0;
 
- scene.add(new THREE.HemisphereLight(0xffffff,0x76512d,2));
+ const interval=setInterval(()=>{
+  text.textContent=sequence[i];
+  i++;
 
- const sun=new THREE.DirectionalLight(0xffe1b4,2.4);
- sun.position.set(-12,20,10);
- sun.castShadow=true;
- sun.shadow.mapSize.set(1024,1024);
- scene.add(sun);
+  if(i>=sequence.length){
+   clearInterval(interval);
 
- createGround();
- createPlayer();
- createScenery();
- createMarks();
- setupControls();
+   setTimeout(()=>{
+    $('romance').classList.add('hide');
 
- $('record').textContent=record;
- loading(100,'Fertig! Viel Glück ...');
- setTimeout(()=>$('loading').classList.add('hidden'),350);
- window.addEventListener('resize',resize);
+    setTimeout(()=>{
+     $('romance').style.display='none';
+     transition.classList.remove('active');
+     $('horror').classList.add('active');
+     startHorror();
+   },800);
 
- requestAnimationFrame(loop);
-}
-
-function createGround(){
- const ground=new THREE.Mesh(
-  new THREE.PlaneGeometry(250,250),mat(0xb78a52)
- );
- ground.rotation.x=-Math.PI/2;
- ground.position.set(0,-.15,-50);
- scene.add(ground);
-
- addBox(scene,0,-.02,-65,9,.18,180,mat(0x343b43));
- addBox(scene,-4.65,.02,-65,.2,.2,180,mat(0xe4c17e));
- addBox(scene,4.65,.02,-65,.2,.2,180,mat(0xe4c17e));
-
- for(const x of [-1.3,1.3]){
-  addBox(scene,x,.08,-65,.045,.025,180,mat(0xc5c5c5));
- }
-}
-
-function createPlayer(){
- player=new THREE.Group();
- player.position.set(0,0,PLAYER_Z);
- scene.add(player);
-
- model=new THREE.Group();
- player.add(model);
-
- const blue=mat(0x087ac1);
- const dark=mat(0x064c82);
- const skin=mat(0x98603e);
- const black=mat(0x17202b);
-
- addBox(model,0,1.05,0,.7,.9,.4,blue);
-
- const head=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),skin);
- head.position.y=1.82;model.add(head);
-
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.28,18,14),black);
- hair.position.y=1.98;model.add(hair);
-
- addBox(model,-.45,1.1,0,.18,.7,.2,skin);
- addBox(model,.45,1.1,0,.18,.7,.2,skin);
- addBox(model,-.2,.38,0,.25,.65,.3,dark);
- addBox(model,.2,.38,0,.25,.65,.3,dark);
- addBox(model,-.2,.06,.08,.3,.13,.45,black);
- addBox(model,.2,.06,.08,.3,.13,.45,black);
-
- const star=new THREE.Mesh(
-  new THREE.CircleGeometry(.11,5),
-  new THREE.MeshBasicMaterial({color:0xffffff})
- );
- star.position.set(0,1.15,-.205);model.add(star);
-}
-
-function createTree(x,z){
- const group=new THREE.Group();
- group.position.set(x,0,z);
-
- const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.15,.23,2.5,8),mat(0x714528)
- );
- trunk.position.y=1.25;group.add(trunk);
-
- for(let i=0;i<5;i++){
-  const leaf=new THREE.Mesh(
-   new THREE.ConeGeometry(.7,2.2,7),mat(0x247044)
-  );
-  leaf.position.set(Math.sin(i*1.25)*.4,2.5,Math.cos(i*1.25)*.4);
-  leaf.rotation.z=(i-2)*.15;
-  group.add(leaf);
- }
- scene.add(group);return group;
-}
-
-function createBuilding(x,z){
- const group=new THREE.Group();group.position.set(x,0,z);
- addBox(group,0,1.2,0,3.2,2.4,2.5,mat(0xc7a77e));
- const roof=new THREE.Mesh(new THREE.ConeGeometry(2.4,1.3,4),mat(0x815b3c));
- roof.position.y=3;roof.rotation.y=Math.PI/4;group.add(roof);
- scene.add(group);return group;
-}
-
-function createFlag(x,z){
- const group=new THREE.Group();group.position.set(x,0,z);
- const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.2,8),mat(0xeeeeee));
- pole.position.y=1.6;group.add(pole);
-
- const flag=new THREE.Mesh(
-  new THREE.PlaneGeometry(1.4,.85),
-  new THREE.MeshStandardMaterial({color:0x168bd0,side:THREE.DoubleSide})
- );
- flag.position.set(0,2.6,0);group.add(flag);
-
- const star=new THREE.Mesh(
-  new THREE.CircleGeometry(.17,5),
-  new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
- );
- star.position.set(0,2.6,.02);group.add(star);
- scene.add(group);return group;
-}
-
-function createScenery(){
- scenery=[];
- for(let i=0;i<26;i++){
-  const z=-i*7-8;
-  const x=(i%2===0?-1:1)*(7+Math.random()*5);
-  let object;
-  if(i%5===0)object=createBuilding(x,z);
-  else if(i%7===0)object=createFlag(x,z);
-  else object=createTree(x,z);
-  scenery.push(object);
- }
-}
-
-function createMarks(){
- marks=[];
- for(let i=0;i<36;i++){
-  for(const x of [-1.3,1.3]){
-   marks.push(addBox(scene,x,.09,-i*5,.05,.03,2,mat(0xc4c4c4)));
+  },500);
   }
- }
-}
-
-function createObstacle(type,l,z){
- const group=new THREE.Group();
- group.position.set(l*LANE,0,z);
-
- if(type==='jump'){
-  addBox(group,0,.48,0,1.25,.95,.9,mat(0x9b5525));
-  addBox(group,0,.98,0,1.32,.12,.95,mat(0xc18442));
- }else if(type==='slide'){
-  const metal=mat(0x59616d,.4,.3);
-  addBox(group,0,1.6,0,1.7,.2,.25,metal);
-  addBox(group,-.75,.8,0,.18,1.6,.2,metal);
-  addBox(group,.75,.8,0,.18,1.6,.2,metal);
- }else{
-  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.75,1),mat(0x68636a));
-  rock.position.y=.7;rock.scale.set(1.1,.9,.8);group.add(rock);
- }
-
- scene.add(group);
- obstacles.push({group,type,passed:false});
-}
-
-function createCoin(l,z,y=1.25){
- const coin=new THREE.Mesh(
-  new THREE.TorusGeometry(.3,.09,10,20),
-  new THREE.MeshStandardMaterial({color:0xffd12f,metalness:.8,roughness:.2,emissive:0x754000})
- );
- coin.position.set(l*LANE,y,z);
- coin.rotation.x=Math.PI/2;
- scene.add(coin);coinObjects.push(coin);
-}
-
-function createPower(l,z,type){
- const colors={shield:0x35d7ff,magnet:0xe050ff,turbo:0xff8a19};
- const icon={shield:'S',magnet:'M',turbo:'T'};
- const group=new THREE.Group();
- const orb=new THREE.Mesh(
-  new THREE.IcosahedronGeometry(.48,1),
-  new THREE.MeshStandardMaterial({
-   color:colors[type],emissive:colors[type],emissiveIntensity:.7,
-   metalness:.5,roughness:.25
-  })
- );
- group.add(orb);
- const ring=new THREE.Mesh(
-  new THREE.TorusGeometry(.62,.06,8,20),
-  mat(0xffffff,.5,.3)
- );
- group.add(ring);
- group.position.set(l*LANE,1.35,z);
- scene.add(group);
- powerObjects.push({group,type,icon});
-}
-
-function spawnRow(){
- const lanes=[-1,0,1];
- const count=level<2?1:level<4?(Math.random()<.5?2:1):2;
- const shuffled=lanes.sort(()=>Math.random()-.5);
- const blocked=shuffled.slice(0,count);
- const safe=lanes.find(l=>!blocked.includes(l));
-
- blocked.forEach((l,i)=>{
-  const r=Math.random();
-  createObstacle(r<.36?'jump':r<.7?'slide':'rock',l,-85+i*2);
- });
-
- if(level>=4&&Math.random()<Math.min(.65,.15+level*.025)){
-  const extra=blocked[0];
-  const r=Math.random();
-  createObstacle(r<.5?'jump':'slide',extra,-108);
- }
-
- if(Math.random()<.85){
-  for(let i=0;i<5;i++)createCoin(safe,-76-i*2);
- }
-
- if(level>=2&&Math.random()<.24){
-  const power=['shield','magnet','turbo'][Math.floor(Math.random()*3)];
-  createPower(safe,-94,power);
- }
-}
-
-function changeZone(){
- const index=Math.floor(distance/600);
- if(index===zoneNumber)return;
- zoneNumber=index;
- const z=zones[index%zones.length];
- $('zone').textContent=z.name;
- scene.background.setHex(z.sky);
- scene.fog.color.setHex(z.fog);
-}
-
-function levelUp(){
- const next=Math.floor(distance/300)+1;
- if(next!==level){
-  level=next;
-  $('level').textContent=level;
-  $('levelmsg').textContent='🔥 LEVEL '+level+' 🔥';
-  $('levelmsg').classList.add('show');
-  levelTimer=1.5;
-  sound(440,.25,'square',.07);
- }
- speed=Math.min(58,23+(level-1)*2.1);
-}
-
-function moveLeft(){if(running&&lane>-1)lane--}
-function moveRight(){if(running&&lane<1)lane++}
-
-function jump(){
- if(!running||jumping||sliding>0)return;
- jumping=true;jumpVelocity=11.5;
-}
-
-function slide(){
- if(!running||jumping||sliding>0)return;
- sliding=.75;
-}
-
-function setupControls(){
- $('left').addEventListener('pointerdown',e=>{e.preventDefault();moveLeft()});
- $('right').addEventListener('pointerdown',e=>{e.preventDefault();moveRight()});
- $('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
- $('slide').addEventListener('pointerdown',e=>{e.preventDefault();slide()});
-
- renderer.domElement.addEventListener('pointerdown',e=>{
-  swipe={x:e.clientX,y:e.clientY};
- });
- renderer.domElement.addEventListener('pointerup',e=>{
-  if(!swipe)return;
-  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
-  if(Math.max(Math.abs(dx),Math.abs(dy))>25){
-   if(Math.abs(dx)>Math.abs(dy))dx<0?moveLeft():moveRight();
-   else dy<0?jump():slide();
-  }
-  swipe=null;
- });
- renderer.domElement.addEventListener('pointercancel',()=>swipe=null);
-
- window.addEventListener('keydown',e=>{
-  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();
-  if(e.repeat)return;
-  if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')moveLeft();
-  if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')moveRight();
-  if(e.key==='ArrowUp'||e.key.toLowerCase()==='w'||e.key===' ')jump();
-  if(e.key==='ArrowDown'||e.key.toLowerCase()==='s')slide();
- });
-}
-
-function collectPower(type){
- if(type==='shield')shield=12;
- if(type==='magnet')magnet=12;
- if(type==='turbo')turbo=6;
- sound(650,.2,'sine',.06);
-}
-
-function updatePowerups(dt){
- shield=Math.max(0,shield-dt);
- magnet=Math.max(0,magnet-dt);
- turbo=Math.max(0,turbo-dt);
-
- const active=[];
- if(shield>0)active.push('🛡️ Schild '+Math.ceil(shield)+'s');
- if(magnet>0)active.push('🧲 Magnet '+Math.ceil(magnet)+'s');
- if(turbo>0)active.push('⚡ Turbo '+Math.ceil(turbo)+'s');
- $('powerstatus').textContent=active.join(' · ');
-
- if(turbo>0)speed=Math.min(62,speed+9);
-}
-
-function updatePlayer(dt){
- player.position.x=THREE.MathUtils.damp(player.position.x,lane*LANE,15,dt);
-
- if(jumping){
-  jumpVelocity-=27*dt;
-  player.position.y+=jumpVelocity*dt;
-  if(player.position.y<=0){
-   player.position.y=0;jumpVelocity=0;jumping=false;
-  }
- }
-
- if(sliding>0){
-  sliding-=dt;model.scale.y=.48;model.position.y=-.42;
- }else{
-  model.scale.y=1;model.position.y=0;
- }
-
- if(!jumping&&sliding<=0)model.rotation.z=Math.sin(distance*.9)*.035;
- else model.rotation.z=0;
-
- camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.25,4,dt);
- camera.lookAt(player.position.x*.18,1.25,-8);
-}
-
-function triggerScare(){
- if(scareCooldown>0||!running)return;
- scareCooldown=30+Math.random()*20;
- $('scareFace').textContent=Math.random()<.5?'👹':'💀';
- $('scareText').textContent=Math.random()<.5?'DU BIST NICHT ALLEIN!':'ER HAT DICH GEFUNDEN!';
- $('scare').classList.add('active');
- sound(95,.65,'sawtooth',.16);
- setTimeout(()=>$('scare').classList.remove('active'),850);
-}
-
-function updateWorld(dt){
- distance+=speed*dt;
- levelUp();
- updatePowerups(dt);
-
- if(levelTimer>0){
-  levelTimer-=dt;
-  if(levelTimer<=0)$('levelmsg').classList.remove('show');
- }
-
- spawnTimer-=dt;
- if(spawnTimer<=0){
-  spawnRow();
-  spawnTimer=Math.max(.42,1.08-(level-1)*.045);
- }
-
- for(let i=obstacles.length-1;i>=0;i--){
-  const o=obstacles[i];
-  o.group.position.z+=speed*dt;
-  const close=Math.abs(o.group.position.z-PLAYER_Z)<1.15;
-  const sameLane=Math.abs(player.position.x-o.group.position.x)<.95;
-
-  if(close&&sameLane&&!o.passed){
-   const safe=(o.type==='jump'&&player.position.y>.9)||
-              (o.type==='slide'&&sliding>.05);
-   if(!safe){
-    if(shield>0){
-     shield=0;o.passed=true;sound(300,.2,'square',.06);
-    }else{
-     endGame();return;
-    }
-   }else o.passed=true;
-  }
-
-  if(o.group.position.z>13){
-   scene.remove(o.group);obstacles.splice(i,1);
-  }
- }
-
- for(let i=coinObjects.length-1;i>=0;i--){
-  const c=coinObjects[i];
-  c.position.z+=speed*dt;
-  c.rotation.z+=dt*3.5;
-
-  if(magnet>0&&Math.abs(c.position.z-PLAYER_Z)<13){
-   c.position.x=THREE.MathUtils.damp(c.position.x,player.position.x,5,dt);
-   c.position.y=THREE.MathUtils.damp(c.position.y,player.position.y+1.1,5,dt);
-  }
-
-  if(Math.abs(c.position.z-PLAYER_Z)<1.1&&
-     Math.abs(c.position.x-player.position.x)<1.1&&
-     Math.abs(c.position.y-(player.position.y+1.1))<1.6){
-   coins++;$('coins').textContent=coins;
-   scene.remove(c);coinObjects.splice(i,1);
-   sound(850,.07,'sine',.035);continue;
-  }
-
-  if(c.position.z>13){
-   scene.remove(c);coinObjects.splice(i,1);
-  }
- }
-
- for(let i=powerObjects.length-1;i>=0;i--){
-  const p=powerObjects[i];
-  p.group.position.z+=speed*dt;
-  p.group.rotation.y+=dt*2;
-
-  if(Math.abs(p.group.position.z-PLAYER_Z)<1.3&&
-     Math.abs(p.group.position.x-player.position.x)<1.1){
-   collectPower(p.type);
-   scene.remove(p.group);powerObjects.splice(i,1);continue;
-  }
-
-  if(p.group.position.z>13){
-   scene.remove(p.group);powerObjects.splice(i,1);
-  }
- }
-
- for(const s of scenery){
-  s.position.z+=speed*dt*.72;
-  if(s.position.z>18)s.position.z-=182;
- }
-
- for(const m of marks){
-  m.position.z+=speed*dt;
-  if(m.position.z>12)m.position.z-=180;
- }
-
- changeZone();
-
- scareCooldown=Math.max(0,scareCooldown-dt);
- if(level>=3&&Math.random()<dt*.018)triggerScare();
-
- $('score').textContent=Math.floor(distance);
- $('record').textContent=Math.max(record,Math.floor(distance));
-}
-
-function endGame(){
- if(!running)return;
- running=false;
- $('scare').classList.remove('active');
-
- const meters=Math.floor(distance);
- if(meters>record){
-  record=meters;
-  localStorage.setItem('somaliNightmareRecord',String(record));
- }
-
- $('record').textContent=record;
- $('title').textContent=meters>=record?'🏆 GAME OVER':'GAME OVER';
- $('description').innerHTML=
-  'Du bist <b>'+meters+' Meter</b> gelaufen!<br>'+
-  'Erreichtes Level: <b>'+level+'</b><br>'+
-  'Gesammelte Münzen: <b>'+coins+'</b><br>'+
-  'Rekord: <b>'+record+' m</b>';
-
- $('play').textContent='NOCHMAL SPIELEN';
- $('help').classList.add('hidden');
- $('overlay').classList.remove('hidden');
- sound(75,.5,'sawtooth',.1);
-}
-
-function resetGame(){
- for(const o of obstacles)scene.remove(o.group);
- for(const c of coinObjects)scene.remove(c);
- for(const p of powerObjects)scene.remove(p.group);
-
- obstacles=[];coinObjects=[];powerObjects=[];
- distance=0;coins=0;level=1;speed=23;lane=0;
- player.position.set(0,0,PLAYER_Z);
- model.scale.set(1,1,1);model.position.y=0;model.rotation.set(0,0,0);
- jumping=false;jumpVelocity=0;sliding=0;
- spawnTimer=.7;zoneNumber=-1;
- shield=0;magnet=0;turbo=0;scareCooldown=0;levelTimer=0;
-
- $('score').textContent='0';
- $('coins').textContent='0';
- $('level').textContent='1';
- $('record').textContent=record;
- $('powerstatus').textContent='';
- $('levelmsg').classList.remove('show');
- changeZone();
-}
-
-function startGame(){
- resetGame();
- running=true;
- $('overlay').classList.add('hidden');
- sound(440,.12,'sine',.04);
- clock.getDelta();
-}
-
-function resize(){
- if(!camera||!renderer)return;
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-}
-
-function loop(){
- requestAnimationFrame(loop);
- const dt=Math.min(clock.getDelta(),.04);
- if(running){
-  updatePlayer(dt);
-  if(running)updateWorld(dt);
- }
- renderer.render(scene,camera);
-}
-
-function showHelp(){
- $('title').textContent='STEUERUNG';
- $('description').innerHTML=
-  '<b>◀ / ▶</b><br>Links und rechts ausweichen.<br><br>'+
-  '<b>▲</b><br>Springen.<br><br>'+
-  '<b>▼</b><br>Rutschen.<br><br>'+
-  '<b>HANDY</b><br>Wische in die gewünschte Richtung.<br><br>'+
-  '<b>PC</b><br>WASD oder Pfeiltasten.<br><br>'+
-  '<b>POWER-UPS</b><br>🛡️ Schild · 🧲 Münzmagnet · ⚡ Turbo';
- $('play').textContent='ZURÜCK';
- $('help').classList.add('hidden');
- $('overlay').classList.remove('hidden');
-}
-
-function showMenu(){
- $('title').textContent='NIGHTMARE TEMPLE RUN';
- $('description').innerHTML=
-  'Überlebe die endlose Somali-Welt!<br>Sammle Münzen, benutze Power-ups und pass auf den Schattenwächter auf. Mit jedem Level wird es schneller und gefährlicher.';
- $('play').textContent='SPIEL STARTEN';
- $('help').classList.remove('hidden');
- $('overlay').classList.remove('hidden');
-}
-
-$('play').addEventListener('click',()=>{
- if($('title').textContent==='STEUERUNG')showMenu();
- else startGame();
+ },550);
 });
-$('help').addEventListener('click',showHelp);
 
-try{
- loading(10,'3D-Engine wird geladen ...');
+/* TERMINAL */
 
- const THREE_MODULE=await import(
-  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'
- );
- THREE=THREE_MODULE;
+function addTerminal(text){
+ const terminal=$('terminalText');
+ terminal.innerHTML+= '<br>'+text;
+ terminal.scrollTop=terminal.scrollHeight;
+}
 
- loading(35,'3D-Welt wird erstellt ...');
- init();
+function runTerminal(){
+ const commands=[
+  '> ACCESSING SECRET DIRECTORY...',
+  '> WARNING: UNKNOWN ENTITY DETECTED.',
+  '> USER LOCATION: UNKNOWN.',
+  '> MEMORY FRAGMENT FOUND.',
+  '> WHY DID YOU OPEN THIS?',
+  '> CONNECTION CANNOT BE CLOSED.',
+  '> I AM STILL HERE.',
+  '> SYSTEM FAILURE.'
+ ];
 
- loading(100,'Fertig!');
-}catch(error){
- console.error(error);
- $('loadtext').textContent='Das Spiel konnte nicht gestartet werden.';
- $('error').textContent=
-  'Fehler: '+(error.message||String(error))+
-  '\n\nPrüfe deine Internetverbindung. Lade die Seite danach neu.';
+ const text=commands[Math.floor(Math.random()*commands.length)];
+ addTerminal(text);
+ glitch();
+
+ if(soundOn)beep(100,0.2);
+}
+
+/* HORROR START */
+
+function startHorror(){
+ addTerminal('> ROMANCE.EXE HAS BEEN TERMINATED.');
+ addTerminal('> PSYCHO.EXE IS NOW ACTIVE.');
+
+ setTimeout(()=>{
+  showToast('WARNING: UNKNOWN CONNECTION DETECTED');
+ },2500);
+
+ setTimeout(()=>{
+  addTerminal('> Someone is watching this session.');
+ },5000);
+
+ setTimeout(()=>{
+  showToast('DON\'T TRUST THE SCREEN.');
+ },9000);
+
+}
+
+/* RANDOM EVENTS */
+
+function randomEvent(){
+ if(!$('horror').classList.contains('active'))return;
+
+ const events=[
+  'I KNOW YOU ARE HERE.',
+  'DON\'T LOOK BEHIND YOU.',
+  'WHY DID YOU LEAVE ME?',
+  'I NEVER LEFT.',
+  'THIS WAS NEVER A LOVE STORY.',
+  'YOU CANNOT DELETE ME.',
+  'STAY WITH ME.',
+  'I AM INSIDE THE SYSTEM.'
+ ];
+
+ if(Math.random()<.65){
+  showToast(events[Math.floor(Math.random()*events.length)]);
+  glitch();
+ }
+
+ if(Math.random()<.15){
+  document.body.classList.add('terror');
+  setTimeout(()=>document.body.classList.remove('terror'),180);
+ }
+}
+
+setInterval(randomEvent,11000);
+
+/* CARDS */
+
+function openMessage(){
+ showToast('UNKNOWN: "I THOUGHT YOU WOULD NEVER COME BACK."');
+ addTerminal('> MESSAGE RECEIVED FROM: UNKNOWN');
+ glitch();
+}
+
+function openCamera(){
+ showToast('CAMERA FEED: NO SIGNAL. MOVEMENT DETECTED.');
+ addTerminal('> CAMERA SIGNAL LOST.');
+ if(soundOn)beep(75,.35);
+}
+
+function openMemory(){
+ showToast('MEMORY FRAGMENT: YOU WERE NOT ALONE.');
+ addTerminal('> MEMORY RECOVERED: 01-UNKNOWN');
+ glitch();
+}
+
+function openFile(){
+ showToast('FILE OPENED: YOU_SHOULD_NOT_BE_HERE.EXE');
+ addTerminal('> FILE EXECUTED.');
+ setTimeout(()=>{
+  showScare();
+ },1500);
+}
+
+/* GLITCH */
+
+function glitch(){
+ document.body.classList.add('terror');
+ setTimeout(()=>document.body.classList.remove('terror'),180);
+}
+
+/* JUMPSCARE */
+
+function showScare(){
+ const scare=$('scare');
+ scare.classList.add('show');
+
+ if(soundOn){
+  beep(80,.7);
+ }
+
+ setTimeout(()=>{
+  scare.classList.remove('show');
+ },900);
+}
+
+/* TOAST */
+
+function showToast(text){
+ const toast=$('toast');
+ toast.textContent=text;
+ toast.style.display='block';
+
+ clearTimeout(scareTimer);
+
+ scareTimer=setTimeout(()=>{
+  toast.style.display='none';
+ },3200);
+}
+
+/* EYE TRACKING */
+
+document.addEventListener('mousemove',e=>{
+ const pupil=$('pupil');
+ if(!pupil)return;
+
+ const x=(e.clientX/innerWidth-.5)*18;
+ const y=(e.clientY/innerHeight-.5)*8;
+
+ pupil.style.transform=`translate(${x}px,${y}px)`;
+});
+
+/* SOUND */
+
+function toggleSound(){
+ soundOn=!soundOn;
+
+ $('soundButton').textContent=soundOn?'SOUND: ON':'SOUND: OFF';
+
+ if(soundOn){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+  beep(180,.15);
+ }
+}
+
+function beep(frequency,duration){
+ if(!soundOn||!audio)return;
+
+ const oscillator=audio.createOscillator();
+ const gain=audio.createGain();
+
+ oscillator.type='sawtooth';
+ oscillator.frequency.value=frequency;
+
+ gain.gain.setValueAtTime(.04,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+
+ oscillator.connect(gain);
+ gain.connect(audio.destination);
+
+ oscillator.start();
+ oscillator.stop(audio.currentTime+duration);
 }
 </script>
+
 </body>
 </html>
