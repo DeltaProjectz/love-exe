@@ -10,17 +10,39 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080610;col
 canvas{display:block}
 #game{position:fixed;inset:0}
 #loading{position:absolute;inset:0;z-index:100;background:#080610;display:grid;place-items:center;font-size:22px;font-weight:bold}
-#hud{position:absolute;z-index:5;top:10px;left:8px;right:8px;display:flex;justify-content:space-between;gap:5px;pointer-events:none}
-.hud{background:#000b;border:1px solid #ffffff44;border-radius:11px;padding:7px 9px;min-width:65px;text-align:center}
+
+/* HUD */
+#hud{
+ position:absolute;z-index:5;top:10px;left:8px;right:8px;
+ display:flex;justify-content:space-between;gap:5px;pointer-events:none
+}
+.hud{background:#0009;border:1px solid #ffffff33;border-radius:10px;padding:5px 8px;min-width:55px;text-align:center}
 .hud small{display:block;color:#bbc4d2;font-size:9px;letter-spacing:1px}
-.hud b{display:block;font-size:17px;margin-top:3px}
-#world{position:absolute;z-index:5;top:78px;left:50%;transform:translateX(-50%);background:#000b;border:1px solid #ffffff44;border-radius:20px;padding:8px 14px;font-weight:bold;font-size:13px;white-space:nowrap}
-#level{position:absolute;z-index:5;top:112px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:bold;text-shadow:0 2px 5px black}
-#chase{position:absolute;z-index:5;top:137px;left:50%;transform:translateX(-50%);width:155px;text-align:center;font-size:10px;color:#ff9999;font-weight:bold}
-#bar{height:8px;background:#000b;border:1px solid #ffffff55;border-radius:10px;overflow:hidden;margin-top:4px}
+.hud b{display:block;font-size:15px;margin-top:2px}
+
+/* ORT OBEN LINKS UND LEVEL OBEN RECHTS */
+#world{
+ position:absolute;z-index:5;top:57px;left:8px;
+ background:#0009;border:1px solid #ffffff33;border-radius:10px;
+ padding:6px 10px;font-weight:bold;font-size:11px;white-space:nowrap;
+ pointer-events:none
+}
+#level{
+ position:absolute;z-index:5;top:57px;right:8px;
+ background:#0009;border:1px solid #ffffff33;border-radius:10px;
+ padding:6px 10px;font-size:11px;font-weight:bold;
+ pointer-events:none
+}
+#chase{
+ position:absolute;z-index:5;top:91px;left:8px;
+ width:145px;text-align:left;font-size:9px;color:#ff9999;font-weight:bold
+}
+#bar{height:7px;background:#000b;border:1px solid #ffffff55;border-radius:10px;overflow:hidden;margin-top:4px}
 #fill{height:100%;width:0;background:linear-gradient(90deg,#ffb12e,#f00)}
-#warning{position:absolute;z-index:6;top:166px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:bold;color:#ffdf8a;text-shadow:0 2px 5px black;white-space:nowrap}
-#message{position:absolute;z-index:8;top:30%;left:50%;transform:translateX(-50%);padding:12px 17px;border-radius:13px;background:#000d;border:1px solid #ffffff55;font-weight:900;text-align:center;max-width:90%;opacity:0;transition:opacity .15s}
+
+/* ALLE SPIELNACHRICHTEN AUSGEBLENDET */
+#message,#warning{display:none!important}
+
 #menu{position:absolute;z-index:10;inset:0;background:linear-gradient(#05061088,#050610ee);display:grid;place-items:center;padding:15px}
 .panel{width:min(440px,100%);max-height:90%;overflow:auto;background:#101522f5;border:1px solid #ffffff44;border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 15px 60px #000b}
 h1{font-size:clamp(30px,8vw,48px);margin:0 0 7px;color:#ffbd55;text-shadow:0 4px 20px #ff4d00}
@@ -110,7 +132,7 @@ button:active{transform:scale(.94)}
 <div id="scare">
  <div id="scareFace">🏴‍☠️</div>
  <div id="scareText">ICH HAB DICH!</div>
- <div id="scareSub">ZU LANGSAM! </div>
+ <div id="scareSub">ZU LANGSAM!</div>
 </div>
 </div>
 
@@ -152,11 +174,11 @@ const box=(w,h,d,c,p,x=0,y=0,z=0)=>{
 let running=false,score=0,coins=0,distance=0,speed=20,spawnTimer=0;
 let lane=1,jumping=false,jumpVelocity=0,sliding=0,invulnerable=0;
 let pirateZ=9.5,shake=0,mistakes=0,level=1,currentWorld=-1;
-let bossMode=false,bossTimer=0,worldChangeTimer=0;
-let messageTimer,warningTimer,gameOverPending=false;
+let bossMode=false,bossTimer=0;
+let gameOverPending=false;
 
 const laneX=[-2.25,0,2.25];
-const obstacles=[],coinObjects=[],scenery=[],roadMarks=[],specials=[];
+const obstacles=[],coinObjects=[],scenery=[],roadMarks=[];
 const player=new THREE.Group(),playerModel=new THREE.Group();
 let pirate,pirateModel;
 
@@ -186,7 +208,6 @@ for(const x of [-1.15,1.15]){
 }
 
 /* SPIELER */
-
 function createPlayer(){
  box(.72,.9,.42,0x1764a0,playerModel,0,1.35,0);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.32,18,14),mat(0x8b5638));
@@ -200,10 +221,8 @@ function createPlayer(){
  }
  player.add(playerModel);player.position.set(0,0,3);scene.add(player);
 }
-createPlayer();
 
 /* PIRAT */
-
 function createPirate(){
  pirate=new THREE.Group();pirateModel=new THREE.Group();
  box(.9,1.25,.48,0x171923,pirateModel,0,1.25,0);
@@ -227,23 +246,19 @@ function createPirate(){
  hook.rotation.x=Math.PI/2;hook.position.set(.67,.86,-.02);pirateModel.add(hook);
  pirate.add(pirateModel);pirate.position.set(0,0,pirateZ);scene.add(pirate);
 }
+createPlayer();
 createPirate();
 
-/* WELTEN UND ECHTE LANDSCHAFTSDEKORATION */
-
+/* WELTEN */
 function clearScenery(){
  for(const o of scenery)scene.remove(o);
  scenery.length=0;
 }
-
 function addTree(x,z,kind){
  const g=new THREE.Group();
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.23,2.6,8),mat(kind===3?0x30291b:0x68452a));
  trunk.position.y=1.3;g.add(trunk);
- const crown=new THREE.Mesh(
-  new THREE.SphereGeometry(kind===3?1.35:1.05,12,10),
-  mat(kind===3?0x174f31:kind===4?0x74251b:0x426044)
- );
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(kind===3?1.35:1.05,12,10),mat(kind===3?0x174f31:kind===4?0x74251b:0x426044));
  crown.position.y=2.7;crown.scale.set(1,.8,1);g.add(crown);
  g.position.set(x,0,z);scene.add(g);scenery.push(g);
 }
@@ -304,30 +319,21 @@ function buildWorld(index){
  ground.material.color.setHex(w.ground);
  road.material.color.setHex(w.road);
  sun.color.setHex(w.light);
-
  for(let i=0;i<34;i++){
   const z=-i*7-7;
   const side=Math.random()>.5?1:-1;
   const x=side*(5.2+Math.random()*9);
-  if(w.kind===0){
-   if(i%3===0)addBuilding(x,z,w.kind);else addTree(x,z,w.kind);
-  }else if(w.kind===1){
-   if(i%3===0)addSpecialDecoration(x,z,w.kind);else addPalm(x,z);
-  }else if(w.kind===2){
-   if(i%2===0)addRock(x,z,w.kind);else addBuilding(x,z,w.kind);
-  }else if(w.kind===3){
-   if(i%3===0)addRock(x,z,w.kind);else addTree(x,z,w.kind);
-  }else if(w.kind===4){
-   if(i%3===0)addSpecialDecoration(x,z,w.kind);else addRock(x,z,w.kind);
-  }else{
-   if(i%2===0)addBuilding(x,z,w.kind);else addSpecialDecoration(x,z,w.kind);
-  }
+  if(w.kind===0){if(i%3===0)addBuilding(x,z,w.kind);else addTree(x,z,w.kind)}
+  else if(w.kind===1){if(i%3===0)addSpecialDecoration(x,z,w.kind);else addPalm(x,z)}
+  else if(w.kind===2){if(i%2===0)addRock(x,z,w.kind);else addBuilding(x,z,w.kind)}
+  else if(w.kind===3){if(i%3===0)addRock(x,z,w.kind);else addTree(x,z,w.kind)}
+  else if(w.kind===4){if(i%3===0)addSpecialDecoration(x,z,w.kind);else addRock(x,z,w.kind)}
+  else{if(i%2===0)addBuilding(x,z,w.kind);else addSpecialDecoration(x,z,w.kind)}
  }
  $("world").textContent=w.name;
 }
 
-/* LEVELSYSTEM */
-
+/* LEVELSYSTEM OHNE NACHRICHTEN */
 function updateLevel(){
  const newLevel=Math.floor(score/3000)+1;
  if(newLevel!==level){
@@ -336,18 +342,12 @@ function updateLevel(){
   $("level").textContent="LEVEL "+level;
   const newWorld=(level-1)%worldData.length;
   buildWorld(newWorld);
-  showMessage("🔥 LEVEL "+level+"! WILLKOMMEN IN "+worldData[newWorld].name);
-  showWarning("SCHWIERIGKEIT ERHÖHT!");
   bossMode=(level%3===0);
-  if(bossMode){
-   bossTimer=13;
-   showMessage("☠️ BOSS-ABSCHNITT! ÜBERLEBE 13 SEKUNDEN!");
-  }
+  if(bossMode)bossTimer=13;
  }
 }
 
 /* HINDERNISSE */
-
 function createObstacle(type,l,z){
  const g=new THREE.Group();
  if(type==="jump"||type==="double"){
@@ -358,7 +358,7 @@ function createObstacle(type,l,z){
   box(.2,2.2,.3,0x57402e,g,.72,1.1,0);
   box(1.7,.28,.4,0x8b392b,g,0,2,0);
  }else if(type==="moving"){
-  const beam=box(1.5,1.5,.55,0x9a1717,g,0,1,0);
+  box(1.5,1.5,.55,0x9a1717,g,0,1,0);
   g.userData.moving=true;
   g.userData.startX=laneX[l];
   g.userData.phase=Math.random()*6;
@@ -369,7 +369,6 @@ function createObstacle(type,l,z){
  g.position.set(laneX[l],0,z);scene.add(g);
  obstacles.push({group:g,type,lane:l,passed:false});
 }
-
 function createCoin(l,z,y=1.25){
  const c=new THREE.Mesh(new THREE.TorusGeometry(.25,.075,10,18),new THREE.MeshStandardMaterial({
   color:0xffc928,metalness:.8,roughness:.2,emissive:0x7d4b00,emissiveIntensity:.3
@@ -377,9 +376,6 @@ function createCoin(l,z,y=1.25){
  c.position.set(laneX[l],y,z);c.rotation.y=Math.PI/2;scene.add(c);
  coinObjects.push({mesh:c,collected:false});
 }
-
-/* HÄRTERE HINDERNISREIHEN */
-
 function spawnRow(){
  const count=Math.random()<(level>5?.72:.48)?2:1;
  const blocked=[];
@@ -406,7 +402,6 @@ function spawnRow(){
 }
 
 /* BEWEGUNG */
-
 function moveLeft(){if(running)lane=Math.max(0,lane-1)}
 function moveRight(){if(running)lane=Math.min(2,lane+1)}
 function jump(){
@@ -435,13 +430,11 @@ function updatePlayer(dt){
  camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.18,4,dt);
 }
 
-/* TREFFER UND PIRAT */
-
+/* TREFFER OHNE NACHRICHTEN */
 function hit(){
  if(invulnerable>0||!running)return;
  mistakes++;invulnerable=1;
  pirateZ-=2.0;shake=.8;
- showMessage(["😂 AUTSCH!","🏴‍☠️ ER IST DIREKT HINTER DIR!","💀 NOCH EIN FEHLER UND DU BIST WEG!","😱 DU BIST NICHT SCHNELL GENUG!"][Math.floor(Math.random()*4)]);
  if(mistakes>=3||pirateZ<5.4)endGame();
 }
 function updatePirate(dt){
@@ -451,31 +444,7 @@ function updatePirate(dt){
  $("fill").style.width=(THREE.MathUtils.clamp((9.5-pirateZ)/4.2,0,1)*100)+"%";
 }
 
-/* WITZIGE NACHRICHTEN */
-
-const jokes=[
- "😂 DEINE BEINE HABEN GEKÜNDIGT!",
- "🏴‍☠️ PIRAT: ICH BIN DEIN PERSONAL TRAINER!",
- "🐪 DAS KAMEL IST SCHNELLER ALS DU!",
- "💀 DAS WAR EIN SEHR SCHLECHTER PLAN!",
- "😭 DEINE GROßMUTTER WÄRE SCHNELLER!",
- "🦀 DIE KRABBE HAT MEHR AUSDAUER!",
- "😎 DU SIEHST AUS WIE EIN LAUFENDER KARTOFFELSACK!",
- "🏃 DER SOMALISCHER PIRAT HAT HEUTE LEG-DAY!"
-];
-function showMessage(t){
- $("message").textContent=t;$("message").style.opacity=1;
- clearTimeout(messageTimer);
- messageTimer=setTimeout(()=>$("message").style.opacity=0,1300);
-}
-function showWarning(t){
- $("warning").textContent=t;
- clearTimeout(warningTimer);
- warningTimer=setTimeout(()=>$("warning").textContent="",2000);
-}
-
 /* SOUND UND JUMPSCARE */
-
 function scareSound(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
@@ -525,23 +494,16 @@ function endGame(){
  },1500);
 }
 
-/* WELTWECHSEL UND SPIELLOGIK */
-
+/* SPIELLOGIK */
 function updateGame(dt){
  distance+=speed*dt;
  score=Math.floor(distance*2)+coins*5;
-
- // Das Tempo steigt bis zu einem sehr hohen Wert.
  speed=Math.min(48,20+distance*.018+level*.65);
-
  updateLevel();
 
  if(bossMode){
   bossTimer-=dt;
-  if(bossTimer<=0){
-   bossMode=false;
-   showMessage("🔥 BOSS-ABSCHNITT ÜBERLEBT!");
-  }
+  if(bossTimer<=0)bossMode=false;
  }
 
  spawnTimer-=dt;
@@ -576,7 +538,6 @@ function updateGame(dt){
   if(!c.collected&&dx<.75&&dz<.85&&player.position.y<1.8){
    c.collected=true;coins++;
    scene.remove(c.mesh);coinObjects.splice(i,1);
-   if(coins%10===0)showMessage("💰 10 MÜNZEN! FAST REICH!");
    continue;
   }
   if(c.mesh.position.z>13){scene.remove(c.mesh);coinObjects.splice(i,1)}
@@ -597,23 +558,16 @@ function updateGame(dt){
  }else player.visible=true;
 
  updatePirate(dt);
-
- // Nach einiger Zeit kommt ein kleiner zusätzlicher Druck vom Piraten.
- if(distance>500&&Math.random()<dt*.018){
-  pirateZ-=.08;
- }
+ if(distance>500&&Math.random()<dt*.018)pirateZ-=.08;
  if(pirateZ<5.4)endGame();
 
  $("score").textContent=score;
  $("coins").textContent=coins;
  $("levelHud").textContent=level;
  $("speed").textContent=(speed/20).toFixed(1)+"x";
-
- if(Math.random()<dt*.07)showMessage(jokes[Math.floor(Math.random()*jokes.length)]);
 }
 
 /* RESET */
-
 function reset(){
  for(const o of obstacles)scene.remove(o.group);
  for(const c of coinObjects)scene.remove(c.mesh);
@@ -631,7 +585,6 @@ function reset(){
  $("fill").style.width="0%";
  $("level").textContent="LEVEL 1";
 }
-
 function startGame(){
  reset();
  $("menu").classList.add("hidden");
@@ -640,7 +593,6 @@ function startGame(){
 }
 
 /* MENÜ */
-
 $("start").onclick=startGame;
 $("again").onclick=startGame;
 $("help").onclick=()=>{
@@ -657,7 +609,6 @@ $("home").onclick=()=>{
 };
 
 /* TASTATUR */
-
 window.addEventListener("keydown",e=>{
  if(!running)return;
  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
@@ -670,12 +621,10 @@ window.addEventListener("keydown",e=>{
 });
 
 /* HANDY */
-
 $("left").addEventListener("pointerdown",e=>{e.preventDefault();moveLeft()});
 $("right").addEventListener("pointerdown",e=>{e.preventDefault();moveRight()});
 $("jump").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
 $("slide").addEventListener("pointerdown",e=>{e.preventDefault();slide()});
-
 let tx=0,ty=0;
 renderer.domElement.addEventListener("pointerdown",e=>{tx=e.clientX;ty=e.clientY});
 renderer.domElement.addEventListener("pointerup",e=>{
@@ -687,7 +636,6 @@ renderer.domElement.addEventListener("pointerup",e=>{
 });
 
 /* KAMERA UND RESIZE */
-
 function updateShake(dt){
  if(shake>0){
   shake=Math.max(0,shake-dt*2.7);
@@ -703,7 +651,6 @@ window.addEventListener("resize",()=>{
 });
 
 /* SPIELSCHLEIFE */
-
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.04);
